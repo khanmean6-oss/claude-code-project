@@ -1,0 +1,9 @@
+node_modules/
+render/ez/
+render/tw/
+render/out/
+render/__pycache__/
+*.log
+.env*
+*.pem
+*.key
