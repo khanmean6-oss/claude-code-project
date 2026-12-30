@@ -54,10 +54,10 @@ box(.2,-BA,3.13,.1,6.84,1.1,DK,0);box(3.33,-BA-.08,1.47,.18,6.6,1.27,WP,.003)
 box(.2,-BA-.03,3.13,.15,7.95,.03,DK,.003);box(3.33,-BA-.09,1.47,.2,7.87,.03,DK,.003);box(.2,-BA-.03,3.13,.14,6.38,.45,WP,.004)
 star(1.75,-BA-.02,7.42);star(4.05,-BA-.08,7.3)
 box(.2,-BA+.1,4.6,.5,6.86,.62,SOIL,0);box(.2,-BA+.6,4.6,.05,6.85,.66,WP,.003)
-def trim(o):                                           # cut away leaf tips that would pass through the parapet
+def trim(o,front=True):                                           # cut away leaf tips that would pass through the side walls and the parapet
     import bmesh
     o.data=o.data.copy();mw=Matrix.LocRotScale(o.location,o.rotation_euler,o.scale);bm=bmesh.new();bm.from_mesh(o.data)
-    bmesh.ops.delete(bm,geom=[v for v in bm.verts if (mw@v.co).y<-BA+.13 and (mw@v.co).z<8.0],context='VERTS');bm.to_mesh(o.data);bm.free()
+    bmesh.ops.delete(bm,geom=[v for v in bm.verts if abs((mw@v.co).x)>2.37 or front and (mw@v.co).y<-BA+.13 and (mw@v.co).z<8.0],context='VERTS');bm.to_mesh(o.data);bm.free()
 SP=[spiky(310+i,54,.62,.04,.42).mesh('sp',[PK,BARK]) for i in range(2)]+[spiky(320,40,.42,.06,.14).mesh('sp2',[LT,BARK])]
 SB=[bush(330+i,.34,.62,420,0,0,.075,.5).mesh('sb',[JL,PET,BUD,BARK]) for i in range(2)]
 R=random.Random(31)
@@ -83,11 +83,11 @@ box(3.57,-BA,1.23,.04,3.05,1.35,DK,0)
 for i in range(8):box(3.572+i*.153,-BA-.05,.149,.05,3.05,1.35,RWD,.003)
 box(3.56,-BA-.055,1.24,.07,4.4,.035,DK,.003);box(3.57,-BA+.5,1.23,.05,3.5,.85,DK);box(3.57,-BA+.03,1.23,.47,3.5,.78,SOIL,0)
 star(4.18,-BA-.05,3.75,1.5)
-RB=bush(340,.42,.95,900,0,0,.08,.6).mesh('rb',[JL,PET,BUD,BARK]);inst(RB,4.15,-BA+.28,4.3,1)
-for x in(3.72,4.62):inst(SP[2],x,-BA+.26,4.27,.8)
+RB=bush(340,.42,.95,900,0,0,.08,.6).mesh('rb',[JL,PET,BUD,BARK]);trim(inst(RB,4.15,-BA+.28,4.3,1),False)
+for x in(3.72,4.62):trim(inst(SP[2],x,-BA+.26,4.27,.8),False)
 wlamp(.32,-.12,M+1.35,3) if False else None
 for x,s in((.52,1.15),(2.95,1.0)):
-    cyl(x,-.8,M+.2,.15,.4,GRA,seg=40,r2=.2);inst(SP[0 if x<1 else 1],x,-.8,M+.36,s)
+    cyl(x,-.8,M+.2,.15,.4,GRA,seg=40,r2=.2);trim(inst(SP[0 if x<1 else 1],x,-.8,M+.36,s),False)
 # ceiling over the front door
 soffit(.2,4.8,-BA+.12,-.0,3.27)
 box(.2,-BA+.0,4.6,.12,2.98,.36,WP,.003)
