@@ -363,9 +363,9 @@ if VIEW in('hyd','spin','kit','cg','cf','ct','pl','pk','pb'):
     cyl(4.45,14.4,.0,.23,.6,PVC,seg=40);cyl(4.45,14.4,.315,.24,.03,DK,seg=40);cyl(4.18,14.35,.1,.018,.5,PVC,'x')
     for i in range(30):inst(R.choice(GT),.13+R.random()*4.7,14.68,-.3,R.uniform(.4,.7)) if False else None
 # ---------- surroundings
-def texm(n,f,sc_,val=1):
-    m,N,l,o=mat(n);g=N('NewGeometry');mp=N('Mapping');mp.inputs['Scale'].default_value=(sc_,)*3;l(g.outputs['Position'],mp.inputs[0]);tx=N('TexImage');tx.image=bpy.data.images.load(S+f);l(mp.outputs[0],tx.inputs[0]);h=N('HueSaturation');h.inputs['Value'].default_value=val;h.inputs['Saturation'].default_value=.85;l(tx.outputs[0],h.inputs['Color']);p=N('BsdfPrincipled',i_Roughness=.95);l(h.outputs[0],p.inputs['Base Color']);b=N('Bump',i_Strength=.8,i_Distance=.04);l(tx.outputs[0],b.inputs['Height']);l(b.outputs[0],p.inputs['Normal']);l(p.outputs[0],o.inputs[0]);return m
-LAWN=texm('lawn','ez/package/src/app/public/grass.jpg',.35,2.1)
+def texm(n,f,sc_,val=1,sat=.85,hue=.5):
+    m,N,l,o=mat(n);g=N('NewGeometry');mp=N('Mapping');mp.inputs['Scale'].default_value=(sc_,)*3;l(g.outputs['Position'],mp.inputs[0]);tx=N('TexImage');tx.image=bpy.data.images.load(S+f);l(mp.outputs[0],tx.inputs[0]);h=N('HueSaturation');h.inputs['Value'].default_value=val;h.inputs['Saturation'].default_value=sat;h.inputs['Hue'].default_value=hue;l(tx.outputs[0],h.inputs['Color']);p=N('BsdfPrincipled',i_Roughness=.95);l(h.outputs[0],p.inputs['Base Color']);b=N('Bump',i_Strength=.8,i_Distance=.04);l(tx.outputs[0],b.inputs['Height']);l(b.outputs[0],p.inputs['Normal']);l(p.outputs[0],o.inputs[0]);return m
+LAWN=texm('lawn','ez/package/src/app/public/grass.jpg',.35,2.7,1.15,.52)
 if VIEW!='front':
     O=tree('oak1','oak','oak',.115,.5,.95,.85);A=tree('ash1','ash','oak',.105,.49,.95,.85)
 box(-4000,Y0+.2 if VIEW=='front' else -4000,8000,8000,-.62,.1,LAWN,0)
@@ -400,15 +400,18 @@ nt.links.new(sk.outputs[0],bg.inputs[0]);nt.links.new(bg.outputs[0],ow.inputs[0]
 SUN={'front':(-.55,-1,.95),'jas':(-1,-.55,1.25),'hyd':(-1.1,-.15,1.5),'roof':(-.7,-.9,1.2),'rveg':(-.8,.5,1.3),'spin':(-.75,-1,1.25),'cg':(-.8,-.75,1.75),'cf':(-.8,-.75,1.75),'ct':(-.75,-1,1.35),'pl':(.5,-1,.75),'pk':(-.35,1,1.1),'pa':(.55,-1,.7),'pb':(-.45,1,.7),'liv':(.5,-1,.75),'kit':(-.35,1,1.1),'sto':(.5,-1,.8),'st2':(.5,-1,.8),'cut':(.5,-1,.8),'bd1':(.55,-1,.7),'bd2':(-.45,1,.7),'bth':(0,-1,1)}[VIEW]
 sl=bpy.data.lights.new('s','SUN');sl.energy=3.6;sl.angle=math.radians(.6);sl.color=(1,.93,.83);so=bpy.data.objects.new('s',sl);sc.collection.objects.link(so);so.rotation_euler=Vector(SUN).to_track_quat('Z','Y').to_euler()
 CAM={'front':((-1.6,-20.5,1.7),(.05,-1.5,3.75),47),'jas':((.62,-3.95,1.28),(1.85,-1.45,.38),30),'hyd':((1.75,13.66,1.5),(-.35,14.62,.5),19),'roof':((-1.9,.45,TZ+1.65),(.6,4.6,TZ+.95),20),'rveg':((1.9,12.9,TZ+1.7),(-.5,8.6,TZ+.6),21),'spin':((0,-22,7),(0,4.8,3.6),38),'cg':((0,-22,7),(0,4.8,3.6),42),'cf':((0,-22,7),(0,4.8,3.6),40),'ct':((0,-22,7),(0,4.8,3.6),36),'pl':((.35,3.1,1.5),(.35,9,1.5),20),'pk':((.55,10.35,1.5),(.55,14,1.5),20),'pa':((.75,2.6,M+1.5),(.75,9,M+1.5),20),'pb':((.75,11.4,M+1.5),(.75,19,M+1.5),20),'liv':((1.95,.5,1.5),(-1.15,5.0,1.05),19),'kit':((.42,9.05,1.55),(.02,12.6,1.1),18),'sto':((2.2,6.62,1.5),(-.35,7.22,1.12),17),'cut':((-.35,2.05,1.5),(-.55,6.5,1.42),21),'st2':((.98,7.27,1.62),(-1.0,6.95,.78),15),'bd1':((1.35,4.08,M+1.55),(-1.35,1.0,M+.95),19),'bd2':((1.4,9.86,M+1.55),(-1.3,12.9,M+.95),19),'bth':((.08,4.42,M+1.5),(-1.35,5.75,M+1.0),16)}[VIEW]
-cd=bpy.data.cameras.new('c');cd.lens=CAM[2];cd.clip_start=.03;co=bpy.data.objects.new('c',cd);sc.collection.objects.link(co);co.location=CAM[0];co.rotation_euler=(Vector(CAM[1])-Vector(CAM[0])).to_track_quat('-Z','Y').to_euler();sc.camera=co
+cd=bpy.data.cameras.new('c');cd.lens=CAM[2];cd.clip_start=.03;cd.clip_end=20000;co=bpy.data.objects.new('c',cd);sc.collection.objects.link(co);co.location=CAM[0];co.rotation_euler=(Vector(CAM[1])-Vector(CAM[0])).to_track_quat('-Z','Y').to_euler();sc.camera=co
 if VIEW=='front':
     co.rotation_euler=(math.pi/2,0,-math.atan2(CAM[1][0]-CAM[0][0],CAM[1][1]-CAM[0][1]));cd.shift_y=.2 if RY<=RX else .2
 if VIEW in('jas','hyd'):cd.dof.use_dof=True;cd.dof.focus_distance=1.9;cd.dof.aperture_fstop=7
 r=sc.render;r.engine='CYCLES';c=sc.cycles;c.samples=SPP;c.use_adaptive_sampling=True;c.adaptive_threshold=.02;c.use_denoising=True;c.max_bounces=9;c.diffuse_bounces=5;c.transparent_max_bounces=24;c.caustics_reflective=False;c.caustics_refractive=False;c.sample_clamp_indirect=6
 r.resolution_x=RX;r.resolution_y=RY;r.image_settings.file_format='PNG';r.filepath=OUT;r.use_persistent_data=False
-sc.view_settings.view_transform='AgX';sc.view_settings.look='AgX - Medium High Contrast';sc.view_settings.exposure={'hyd':.75,'jas':.6}.get(VIEW,.4 if VIEW=='spin' else .7 if VIEW in('cg','cf','ct') else .95)
+# Bright, clean daylight grade: exposure per view, cooler shadows warmed outdoors, sharper pixel filter
+v_=sc.view_settings;v_.view_transform='AgX';IN=VIEW in('liv','kit','sto','st2','cut','bd1','bd2','bth','pl','pk','pa','pb');v_.look='AgX - Medium High Contrast'
+v_.exposure={'hyd':1.2,'jas':1.1,'front':.95,'spin':.95,'cg':1.1,'cf':1.1,'ct':.95,'pl':1.0,'pk':1.0,'pa':1.0,'pb':1.0}.get(VIEW,1.2 if IN else .9)
+v_.use_white_balance=True;v_.white_balance_temperature=6600 if IN else 7000;c.filter_width=1.15
 import os
-if VIEW[0]=='p':cd.type='PANO';cd.panorama_type='EQUIRECTANGULAR';sc.view_settings.exposure=.75
+if VIEW[0]=='p':cd.type='PANO';cd.panorama_type='EQUIRECTANGULAR'
 if os.environ.get('BD'):
     q=[float(v) for v in os.environ['BD'].split(',')];r.use_border=True;r.use_crop_to_border=False
     r.border_min_x,r.border_max_x,r.border_min_y,r.border_max_y=q[0]/RX,q[1]/RX,1-q[3]/RY,1-q[2]/RY

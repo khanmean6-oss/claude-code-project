@@ -1,12 +1,16 @@
-# Turn finished renders in render/out/ into the JPEG files used by the page.
-# Expected names: <view>.png for single pictures, s00.png, cg00.png ... for turntable frames.
-import os
-from PIL import Image
-S=os.path.dirname(os.path.abspath(__file__));O=S+'/out/';D=S+'/../row-house/img/'
+# Turn finished renders in render/out/ into the page's JPEG files: a light copy in img/ and a full-size copy in img/hd/.
+# python export.py [name ...]   (no names: everything in out/)
+import os,sys
+from PIL import Image,ImageEnhance,ImageFilter
+S=os.path.dirname(os.path.abspath(__file__));O=S+'/out/';D=S+'/../row-house/img/';os.makedirs(D+'hd',exist_ok=True)
 NAME={'jas':'jasmine','hyd':'hydro','rveg':'roofveg','liv':'living','kit':'kitchen','bd1':'bed1','bd2':'bed2','bth':'bath','cut':'storecut','sto':'store'}
+OUTDOOR={'front','jasmine','hydro','roof','roofveg'}
 for f in sorted(os.listdir(O)):
     n,e=os.path.splitext(f)
-    if e!='.png':continue
-    turn=n[-2:].isdigit()
-    Image.open(O+f).convert('RGB').save(D+NAME.get(n,n)+'.jpg',quality=82 if turn else 88,optimize=True)
-    print(f,'->',NAME.get(n,n)+'.jpg')
+    if e!='.png' or (sys.argv[1:] and n not in sys.argv[1:]):continue
+    turn=n[-2:].isdigit();m=NAME.get(n,n);a=Image.open(O+f).convert('RGB')
+    a=ImageEnhance.Color(a).enhance(1.15 if turn or m in OUTDOOR else 1.06)
+    small=a.resize((800,800) if turn else (2560,1280) if n in('pl','pk','pa','pb') else (1400,round(1400*a.height/a.width)),Image.LANCZOS)
+    a.filter(ImageFilter.UnsharpMask(1.2,45,2)).save(D+'hd/'+m+'.jpg',quality=86,optimize=True,progressive=True)
+    small.filter(ImageFilter.UnsharpMask(.7,45,2)).save(D+m+'.jpg',quality=84,optimize=True,progressive=not turn)
+    print(m,os.path.getsize(D+'hd/'+m+'.jpg')>>10,'KB')
