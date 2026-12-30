@@ -80,23 +80,5 @@ for k in range(5):
         box(x0+.03,6.035,x1-x0-.06,.008,(top(x1) if k>1 else 1.4)-.03,.008,LAMP,0)
 slab([(2.863,.09),(3.14,.09),(2.863,top(2.863))],5.985,CAB,.02)
 slab([(1.2,.012),(3.5,.012),(3.5,3.08),(1.2,1.6)],7.405,WPN,.015)                    # clean back panel behind the first flight
-# tall cupboards under the second flight, facing the kitchen: 0.45 m deep
-KO=VIEW=='st2'
+# closed end wall towards the passage; the wall behind the stair stays plain
 box(3.5,6.9,.08,1.0,0,1.6+(3.5-1.15)*r_/g_-.1,IW,0)
-for q in((1.95,2.05),):box(q[0],7.9,q[1]-q[0],.1,0,3.35,IW,0)
-box(2.05,7.9,1.53,.1,2.16,1.2,IW,0)
-box(2.05,7.43,1.45,.012,.09,2.05,CAB,0);box(2.05,7.44,1.45,.5,.012,.08,DK,0)
-for i in range(4):box(2.045+i*.483,7.43,.018,.53,.09,2.05,CAB,0)
-for i in range(3):
-    x=2.063+i*.483;w=.465
-    for j,z in enumerate((.09,.52,.93,1.34,1.72)):
-        box(x,7.45,w,.5,z-.018,.018,OAKY if j else CAB,.002);h=(.3,.27,.27,.24,.24)[j]
-        if (i+j)%3!=2:basket(x+.02,7.56,z,w-.04,.36,h,BAS if j%2==0 else LINN);box(x+w/2-.05,7.922,.1,.008,z+h*.6,.03,DK,.002)
-        else:
-            for q in range(4):cyl(x+.07+q*.105,7.8,z+.095,.043,.19,CER,seg=24);cyl(x+.07+q*.105,7.8,z+.2,.045,.02,OAKZ,seg=24)
-    box(x+.02,7.93,w-.04,.008,2.125,.008,LAMP,0)
-    if KO and i<3:
-        s=1 if i==0 else -1;xh=x-.005 if s>0 else x+w+.005
-        if i==1:continue
-        o=box(xh-.01,7.985,.02,.47,.09,2.06,CAB,.002)
-    else:box(x-.006,7.985,w+.012,.02,.09,2.06,CAB,.002);box(x+(w-.04 if i%2==0 else .03),8.003,.012,.012,.95,.3,DK,.002)
