@@ -3,19 +3,9 @@
 import os,sys
 from PIL import Image,ImageEnhance,ImageFilter
 S=os.path.dirname(os.path.abspath(__file__));O=S+'/out/';D=S+'/../row-house/img/';os.makedirs(D+'hd',exist_ok=True)
-NAME={'jas':'jasmine','hyd':'hydro','rveg':'roofveg','liv':'living','kit':'kitchen','bd1':'bed1','bd2':'bed2','bth':'bath','cut':'storecut','sto':'store'}
+NAME={'jas':'jasmine','hyd':'hydro','rveg':'roofveg','liv':'living','kit':'kitchen','bd1':'bed1','bd2':'bed2','bth':'bath','cut':'storecut','sto':'store','st2':'storeback'}
 def clean(n,a):
-    # Two small blemishes at 2560x1920: a dashed seam on the stair wall, and a leaf poking through the kerb
-    if n=='cut' and a.width==2560:
-        p=a.load()
-        for x in range(850,1640):
-            y=round(425-(x-855)*12/770)
-            T=[p[x,y-10],p[x,y+10]]
-            if min(sum(c) for c in T)<330 or abs(sum(T[0])-sum(T[1]))>60:continue
-            for k in range(-9,10):p[x,y+k]=tuple(round(u+(v-u)*(k+10)/20) for u,v in zip(*T))
-        # the handrail crosses the seam here: repeat the clean piece two balusters further down
-        w=(64,46);m=Image.new('L',w,0);m.paste(255,(4,4,60,42));m=m.filter(ImageFilter.GaussianBlur(2))
-        a.paste(a.crop((1142,433,1206,479)),(1196,396),m)
+    # One small blemish at 2560x1920: a leaf poking through the kerb
     if n=='jas' and a.width==2560:
         m=Image.new('L',(96,96),0);m.paste(255,(10,10,86,86));m=m.filter(ImageFilter.GaussianBlur(4))
         a.paste(a.crop((1714,1652,1810,1748)),(1804,1722),m)

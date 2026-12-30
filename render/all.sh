@@ -7,7 +7,7 @@ one(){ [ -s "out/$2.png" ] || go "$1.py" "$2" "$3" "$4" "$5" "out/$2.png"; }
 turn(){ local m=(); for k in $(seq 0 "$3"); do [ -s "out/$4$(printf %02d "$k").png" ] || m+=("$k"); done
   [ ${#m[@]} -eq 0 ] || go "$1.py" "$2" 1600 1600 12 "out/$4%02d.png" "$(IFS=,; echo "${m[*]}")"; }
 one sc front 2400 2658 32
-for v in liv kit bd1 bd2 bth cut sto; do one sci $v 2560 1920 36; done
+for v in cut sto st2 liv bd1 kit bd2 bth; do one sci $v 2560 1920 36; done
 for v in jas hyd roof rveg; do one sc $v 2560 1920 32; done
 for v in pl pk pa pb; do one sc4 $v 5120 2560 20; done
 turn sc spin 35 s

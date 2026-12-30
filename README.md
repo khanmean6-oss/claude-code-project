@@ -41,8 +41,10 @@ python export.py                                       # PNG to the page's JPEG 
 | Script | Views |
 | --- | --- |
 | `sc.py` | `front`, `jas`, `hyd`, `roof`, `rveg`, `spin` (save frames as `s%02d.png`) |
-| `sci.py` with `inn.py` | `liv`, `kit`, `sto`, `cut`, `bd1`, `bd2`, `bth` |
+| `sci.py` with `inn.py` | `liv`, `kit`, `cut` (stair), `sto` and `st2` (cupboards below it), `bd1`, `bd2`, `bth` |
 | `sc4.py` with `inn2.py` | `cg`, `cf`, `ct`, `pl`, `pk`, `pa`, `pb` |
+
+`fac.py` holds the street front and gate, and `stair.py` the glass stair and its cupboards. The scene scripts load both.
 
 `render/tree.js` made the tree models in `render/as/`, which are already included.
 

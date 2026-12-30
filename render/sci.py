@@ -205,37 +205,21 @@ def frame(x0,x1,y,z0,z1,n,tr=None,cur=None,t=.055,d=.07):
 # ---------- house shell
 for x in(0,4.8):box(x,0,.2,L,-.3,7.95+.3,WHT,.004)
 box(.2,0,4.6,L,-.3,.3,TILE,.002);box(.2,.2,4.6,L-.2,.0,.012,FLO,.0)
-wall(.2,0,4.6,.2,0,3.35,[(.2,4.8,0,2.6)],TAUPE);wall(.2,0,4.6,.2,3.35,3.35,[(.5,1.7,.15,2.85),(2.5,4.5,1.05,2.85)],WHT)
+wall(.2,0,4.6,.2,0,3.35,[(.2,4.8,0,2.6)],TAUPE);wall(.2,0,4.6,.2,3.35,3.35,[(1.2,3.0,.15,2.85),(3.85,4.45,1.05,2.85)],WHT)
 wall(.2,13.3,4.6,.2,0,3.35,[(.8,2.6,.9,2.4),(3.15,3.95,0,2.1)],WHT);wall(.2,13.3,4.6,.2,3.35,3.35,[(.8,2.6,1.05,2.55)],WHT)
 box(.2,.2,4.6,5.77,3.35,.15,WHT,0);box(.2,7.95,4.6,5.35,3.35,.15,WHT,0);box(3.58,5.97,1.22,1.98,3.35,.15,WHT,0)
 box(.2,.2,4.6,5.75,6.7,.15,TILE,.002);box(.2,7.9,4.6,5.4,6.7,.15,TILE,.002);box(3.58,5.95,1.22,2,6.7,.15,TILE,.002)
-box(.2,5.9,3.4,.1,3.35 if VIEW=='cut' else 0,3.35 if VIEW=='cut' else 6.7,WHT);box(.2,4.2,4.6,.1,3.5,3.2,WHT);box(.2,9.6,4.6,.1,3.5,3.2,WHT);box(.2,9.6,1.85,.1,0,3.35,WHT)
-box(.2,0,4.6,.2,6.7,1.25,WHT);box(.2,13.3,4.6,.2,6.7,1.25,WHT);box(.2,-.01,4.6,.22,7.95,.041,CON2);box(.2,13.29,4.6,.22,7.95,.041,CON2)
-for x in(-.005,4.795):box(x,0,.21,13.51,7.95,.04,CON2)
+box(.2,5.9,3.4,.1,3.35,3.35,WHT);box(.2,4.2,4.6,.1,3.5,3.2,WHT);box(.2,9.6,4.6,.1,3.5,3.2,WHT);box(.2,9.6,1.85,.1,0,3.35,WHT)
+box(.2,13.3,4.6,.2,6.7,1.25,WHT);box(.2,13.29,4.6,.22,7.95,.041,CON2)
+for x in(-.005,4.795):box(x,1.0,.21,12.51,7.95,.04,CON2)
 exec(open(S+'inn.py').read())
 # front openings
-frame(.2,4.8,-.0,0,2.6,4,None,[(.25,1.15),(3.95,4.75)]);frame(.5,1.7,.03,M,M+2.7,2,M+2.2,[(.55,.95),(1.3,1.65)]);frame(2.5,4.5,.03,M+.9,M+2.7,4,M+2.2,[(2.5,3.15),(3.9,4.5)])
+frame(.2,4.8,-.0,0,2.6,4,None,[(.25,1.15),(3.95,4.75)]);frame(1.2,3.0,.03,M,M+2.7,2,M+2.2,[(1.0,1.6),(2.6,3.2)]);frame(3.85,4.45,.03,M+.9,M+2.7,1,M+2.2,[(3.75,4.0)])
 frame(.8,2.6,13.4,.9,2.4,2);frame(.8,2.6,13.4,M+.9,M+2.4,2,None,[(.8,1.35),(2.05,2.6)])
 box(3.15,13.36,.8,.06,0,1.0,DK);box(3.25,13.352,.6,.075,.12,.78,OAKZ,.004);box(3.15,13.36,.1,.06,1.0,1.1,DK);box(3.85,13.36,.1,.06,1.0,1.1,DK);box(3.25,13.36,.6,.06,2.0,.1,DK);box(3.25,13.385,.6,.008,1.0,1.0,GL,0);box(3.86,13.32,.025,.05,.95,.16,CHR);box(3.84,13.44,.03,.05,.95,.16,PVC)
 for x,w,z in((.68,2.04,2.5),(3.05,1.0,2.3),(.68,2.04,M+2.5)):box(x,13.45,w,.4,z,.07,DK)
 # facade
-for x in(0,4.8):box(x,-BA,.2,BA,-.3,8.8,CON,.004)
-box(.2,-1.15,4.6,1.15,3.32,.18,TILE,.002);box(.2,-BA,1.8,.1,3.05,.5,WHT);box(2.15,-BA,2.65,.1,3.05,1.55,CON);box(2.15,-.8,2.65,.1,3.5,1.1,CON);box(2.15,-1.1,2.65,.3,3.5,1.03,SOIL)
-for i in range(46):box(.2+i*.1,-1.14,.083,1.13,3.26,.04,WDY,.003)
-box(.2,-1.12,4.6,1.1,3.3,.02,DK)
-for x in(1,2.5,4):cyl(x,-.65,3.255,.055,.012,DOWN)
-for i in range(18):box(.215+i*.103,-1.17,.016,.03,M-.0,1.06,DK,.002)
-box(.2,-1.18,1.8,.05,M+1.05,.045,DK);box(.2,-1.17,1.8,.03,M+.06,.03,DK)
-box(2,-BA-.03,.15,.6,3.05,5.2,WHT)
-box(.2,-1.08,1.8,.05,6.35,1.7,DK)
-for i in range(24):box(.205+i*.075,-BA-.01,.05,.12,6.35,1.72,WDZ,.004)
-for x in(.608,.758):box(x-.0,-1.1,.018,.012,6.36,1.7,LED,0)
-for i in range(18):box(.2+i*.1,-1.08,.083,1.08,6.33,.035,WDY,.003)
-cyl(1.1,-.6,6.325,.055,.012,DOWN)
-box(2.15,-1.0,2.65,.12,6.6,1.65,WHT);box(2.15,-1.5,2.65,1.5,6.55,.13,DK)
-for i in range(27):box(2.16+i*.098,-1.47,.082,1.45,6.51,.035,WDY,.003)
-for x in(2.8,4.1):cyl(x,-.85,6.505,.055,.012,DOWN)
-box(4.775,-1.15,.02,.02,M+1.2,3.0,LED,0)
+exec(open(S+'fac.py').read())
 # stair room and roof terrace
 for y,s in((5.9,0),(7.9,1)):
     wall(.2,y,4.6,.1,TZ,2.4,[(.9,2.4,.9,2.1),(3.8,4.6,0,2.1)],WHT);frame(.9,2.4,y,TZ+.9,TZ+2.1,2);frame(3.8,4.6,y,TZ,TZ+2.1,1)
@@ -278,26 +262,12 @@ if VIEW in('roof','rveg','front','spin'):
         V=[vine(70+i,.6+.2*i).mesh('vt',[VL]) for i in range(4)]
         for i in range(int(d*22)):inst(R.choice(V),.27+R.uniform(0,.06),y0+R.uniform(.05,d-.05),TZ+1.86-R.uniform(0,.5),R.uniform(.9,1.3),R.uniform(1.2,2))
     cyl(.75,8.62,TZ+.6,.42,1.1,PVC,seg=48);cyl(.75,8.62,TZ+1.2,.43,.1,PVC,seg=48,r2=.18)
-# ---------- hanging planter
-V=[vine(1+i,.35+.11*i).mesh('v',[VL]) for i in range(7)];BT=[bush(80+i,.17,.3,150,0,0,.055,.55).mesh('bt',[VL,PET,BUD,BARK]) for i in range(3)]
-R=random.Random(5)
-for i in range(150):inst(R.choice(V),2.17+R.random()*2.6,-BA-.015-R.uniform(0,.05),4.63+R.uniform(-.03,.05),R.uniform(.85,1.25),R.uniform(-.4,.4))
-for i in range(26):inst(R.choice(BT),2.22+i*.1,-1.0+R.uniform(-.1,.08),4.5,R.uniform(.8,1.2))
 # ---------- front yard, gate, street
 for i in range(9):
     for j in range(9):box(.1+i*.54,Y0+.32+j*.545,.532,.537,-.34,.045,PAV,.004)
 box(0,Y0,5,-Y0,-.45,.1,CON);box(.2,-.3,3.95,.3,-.3,.15,TILE)
 box(0,Y0,.1,4,-.3,2.1,CON);box(4.9,Y0,.1,4,-.3,2.1,CON)
-for x,w in((0,.3),(3.5,.3),(4.7,.3)):box(x,Y0,w,.3,-.3,2.45,CON,.008)
-box(0,Y0,5,.35,2.15,.38,CON,.008);box(0,Y0-.03,5,.41,2.53,.05,CON2,.008);box(3.8,Y0,.9,.3,-.3,.32,CON)
-if VIEW!='jas':
-    for i in range(40):box(.335+i*.079,Y0+.16,.016,.035,-.24,2.36,DK,.002)
-    for i in range(4):box(.3+i*1.05,Y0+.155,.05,.045,-.26,2.4,DK)
-    for z in(-.27,2.08):box(.3,Y0+.15,3.2,.055,z,.06,DK)
-for i in range(7):box(3.8+i*.142,Y0+.14,.045,.12,.02,2.13,WHT,.004)
-for i in range(16):box(3.8,Y0+.14,.9,.12,.02+i*.14,.04,WHT,.004)
-box(.3,Y0+.1,3.2,.012,2.135,.012,LED,0);box(3.485,Y0+.1,.012,.012,.0,2.13,LED,0)
-for x in(.105,3.615,4.815):box(x,Y0-.08,.08,.08,1.62,.2,DK);box(x+.015,Y0-.065,.05,.05,1.612,.006,DOWN,0)
+gate()
 # jasmine all along the bed beside the parking
 JB=[bush(100+i,.31,.62,480,58,34).mesh('jas',[JL,PET,BUD,BARK]) for i in range(4)];R=random.Random(9)
 HV=[lettuce(110+i,20,.18,'pak',.006).mesh('hv',[PK]) for i in range(2)]+[lettuce(114,22,.16).mesh('hl',[LT])]
@@ -309,8 +279,7 @@ for i in range(14):
 for i in range(12):inst(R.choice(HV),4.4+(i%2)*.32,-4.5+(i//2)*.34,.06,R.uniform(.9,1.15))
 GT=[grass(120+i).mesh('g',[GR]) for i in range(3)]
 if VIEW in('front','jas','spin'):
-    for i in range(40):inst(R.choice(GT),3.83+R.random()*.84,Y0+R.uniform(.03,.12),.01,R.uniform(.7,1.2))
-    AT=tree('ash2','ash','oak',.03,.5,1,.9);ptree(AT,4.25,Y0+.07,0,1.05,1)
+    pass
 if VIEW=='front':
     for x0 in(-14.05,5.05):
         for i in range(6):box(x0+i*2.34,Y0,2.32,.18,-.35,2.1,CON2,.01)
@@ -399,10 +368,10 @@ sk.sky_type='MULTIPLE_SCATTERING';sk.sun_disc=False;sk.sun_elevation=math.radian
 nt.links.new(sk.outputs[0],bg.inputs[0]);nt.links.new(bg.outputs[0],ow.inputs[0])
 SUN={'front':(-.55,-1,.95),'jas':(-1,-.55,1.25),'hyd':(-1.1,-.15,1.5),'roof':(-.7,-.9,1.2),'rveg':(-.8,.5,1.3),'spin':(-.75,-1,1.25),'liv':(.5,-1,.75),'kit':(-.35,1,1.1),'sto':(.5,-1,.8),'st2':(.5,-1,.8),'cut':(.5,-1,.8),'bd1':(.55,-1,.7),'bd2':(-.45,1,.7),'bth':(0,-1,1)}[VIEW]
 sl=bpy.data.lights.new('s','SUN');sl.energy=3.6;sl.angle=math.radians(.6);sl.color=(1,.93,.83);so=bpy.data.objects.new('s',sl);sc.collection.objects.link(so);so.rotation_euler=Vector(SUN).to_track_quat('Z','Y').to_euler()
-CAM={'front':((-1.6,-20.5,1.7),(.05,-1.5,3.75),47),'jas':((.62,-3.95,1.28),(1.85,-1.45,.38),30),'hyd':((1.75,13.66,1.5),(-.35,14.62,.5),19),'roof':((-1.9,.45,TZ+1.65),(.6,4.6,TZ+.95),20),'rveg':((1.9,12.9,TZ+1.7),(-.5,8.6,TZ+.6),21),'spin':((0,-22,7),(0,4.8,3.6),38),'liv':((1.95,.5,1.5),(-1.15,5.0,1.05),19),'kit':((.42,9.05,1.55),(.02,12.6,1.1),18),'sto':((2.2,6.62,1.5),(-.35,7.22,1.12),17),'cut':((-.35,2.05,1.5),(-.55,6.5,1.42),21),'st2':((.98,7.27,1.62),(-1.0,6.95,.78),15),'bd1':((1.35,4.08,M+1.55),(-1.35,1.0,M+.95),19),'bd2':((1.4,9.86,M+1.55),(-1.3,12.9,M+.95),19),'bth':((.08,4.42,M+1.5),(-1.35,5.75,M+1.0),16)}[VIEW]
+CAM={'front':((-.9,-16.2,1.55),(.02,-1.5,3.75),39),'jas':((.62,-3.95,1.28),(1.85,-1.45,.38),30),'hyd':((1.75,13.66,1.5),(-.35,14.62,.5),19),'roof':((-1.9,.45,TZ+1.65),(.6,4.6,TZ+.95),20),'rveg':((1.9,12.9,TZ+1.7),(-.5,8.6,TZ+.6),21),'spin':((0,-22,7),(0,4.8,3.6),38),'liv':((1.95,.5,1.5),(-1.15,5.0,1.05),19),'kit':((.42,9.05,1.55),(.02,12.6,1.1),18),'sto':((.75,3.35,1.45),(-.72,6.4,.78),24),'cut':((1.55,2.2,1.5),(-.5,6.9,1.75),21),'st2':((1.35,10.35,1.5),(.35,7.9,1.12),20),'bd1':((1.35,4.08,M+1.55),(-1.35,1.0,M+.95),19),'bd2':((1.4,9.86,M+1.55),(-1.3,12.9,M+.95),19),'bth':((.08,4.42,M+1.5),(-1.35,5.75,M+1.0),16)}[VIEW]
 cd=bpy.data.cameras.new('c');cd.lens=CAM[2];cd.clip_start=.03;cd.clip_end=20000;co=bpy.data.objects.new('c',cd);sc.collection.objects.link(co);co.location=CAM[0];co.rotation_euler=(Vector(CAM[1])-Vector(CAM[0])).to_track_quat('-Z','Y').to_euler();sc.camera=co
 if VIEW=='front':
-    co.rotation_euler=(math.pi/2,0,-math.atan2(CAM[1][0]-CAM[0][0],CAM[1][1]-CAM[0][1]));cd.shift_y=.2 if RY<=RX else .2
+    co.rotation_euler=(math.pi/2,0,-math.atan2(CAM[1][0]-CAM[0][0],CAM[1][1]-CAM[0][1]));cd.shift_y=.27
 if VIEW in('jas','hyd'):cd.dof.use_dof=True;cd.dof.focus_distance=1.9;cd.dof.aperture_fstop=7
 r=sc.render;r.engine='CYCLES';c=sc.cycles;c.samples=SPP;c.use_adaptive_sampling=True;c.adaptive_threshold=.02;c.use_denoising=True;c.max_bounces=9;c.diffuse_bounces=5;c.transparent_max_bounces=24;c.caustics_reflective=False;c.caustics_refractive=False;c.sample_clamp_indirect=6
 r.resolution_x=RX;r.resolution_y=RY;r.image_settings.file_format='PNG';r.filepath=OUT;r.use_persistent_data=False
