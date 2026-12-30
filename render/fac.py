@@ -54,10 +54,14 @@ box(.2,-BA,3.13,.1,6.84,1.1,DK,0);box(3.33,-BA-.08,1.47,.18,6.6,1.27,WP,.003)
 box(.2,-BA-.03,3.13,.15,7.95,.03,DK,.003);box(3.33,-BA-.09,1.47,.2,7.87,.03,DK,.003);box(.2,-BA-.03,3.13,.14,6.38,.45,WP,.004)
 star(1.75,-BA-.02,7.42);star(4.05,-BA-.08,7.3)
 box(.2,-BA+.1,4.6,.5,6.86,.62,SOIL,0);box(.2,-BA+.6,4.6,.05,6.85,.66,WP,.003)
+def trim(o):                                           # cut away leaf tips that would pass through the parapet
+    import bmesh
+    o.data=o.data.copy();mw=Matrix.LocRotScale(o.location,o.rotation_euler,o.scale);bm=bmesh.new();bm.from_mesh(o.data)
+    bmesh.ops.delete(bm,geom=[v for v in bm.verts if (mw@v.co).y<-BA+.13 and (mw@v.co).z<8.0],context='VERTS');bm.to_mesh(o.data);bm.free()
 SP=[spiky(310+i,54,.62,.04,.42).mesh('sp',[PK,BARK]) for i in range(2)]+[spiky(320,40,.42,.06,.14).mesh('sp2',[LT,BARK])]
 SB=[bush(330+i,.34,.62,420,0,0,.075,.5).mesh('sb',[JL,PET,BUD,BARK]) for i in range(2)]
 R=random.Random(31)
-for x,m,s in((.55,SB[0],1.25),(.95,SP[0],1.05),(1.35,SP[2],.9),(1.7,SP[2],1),(2.05,SB[1],.75),(2.45,SP[1],.9),(2.75,SP[2],.9),(3.1,SB[1],.7),(3.55,SP[1],1),(3.95,SP[0],1.15),(4.4,SP[1],.95)):inst(m,x,-BA+.42+R.uniform(-.04,.04),7.6,s*1.3)
+for x,m,s in((.55,SB[0],1.25),(.95,SP[0],1.05),(1.35,SP[2],.9),(1.7,SP[2],1),(2.05,SB[1],.75),(2.45,SP[1],.9),(2.75,SP[2],.9),(3.1,SB[1],.7),(3.55,SP[1],1),(3.95,SP[0],1.15),(4.4,SP[1],.95)):trim(inst(m,x,-BA+.42+R.uniform(-.04,.04),7.6,s*1.3))
 # first floor: balcony with glass and black rail, grey column, tiled bay with a wooden planter
 box(.2,-BA+.05,4.6,BA-.05,3.32,.18,TILE,.002)
 box(.2,-BA-.02,3.13,.14,3.05,.5,WP,.004);box(3.33,-BA-.06,.24,.95,3.05,3.55,FR,.004)
