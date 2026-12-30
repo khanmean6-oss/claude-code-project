@@ -1,0 +1,10 @@
+// The page must swap in the full-size picture for the front view, a room panorama and the full-screen view.
+const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),R=__dirname+'/../row-house/';
+const sv=http.createServer((q,s)=>{const f=R+(q.url=='/'?'index.html':q.url.slice(1).split('?')[0]);if(!fs.existsSync(f)){s.statusCode=404;return s.end()}s.setHeader('content-type',f.endsWith('html')?'text/html':'image/jpeg');s.end(fs.readFileSync(f))}).listen(8125);
+(async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader']});for(const w of[1200,390]){const p=await b.newPage({viewport:{width:w,height:850}});p.setDefaultTimeout(9000);const got=[];p.on('pageerror',e=>console.log('ERR',e.message));p.on('response',r=>{const u=r.url();if(u.includes('/hd/'))got.push(u.split('/hd/')[1]+' '+r.status())});
+await p.route('**/cdn.jsdelivr.net/npm/three@0.147.0/**',r=>r.fulfill({path:require.resolve('three/build/three.min.js')}));await p.goto('http://localhost:8125/');await p.waitForTimeout(1500);
+const im=()=>p.evaluate(()=>{const i=document.getElementById('im');return i.getAttribute('src').split('/').slice(-2).join('/')+' '+i.naturalWidth});console.log(w,await im());
+await p.click('[data-k=cg]');await p.waitForTimeout(1200);console.log(await im());await p.click('#top');await p.waitForTimeout(900);console.log(await im());
+await p.click('[data-k=pl]');await p.waitForTimeout(5000);await p.click('#zi');await p.click('#zi');await p.waitForTimeout(800);await p.locator('#v').screenshot({path:require('os').tmpdir()+`/sharp${w}.png`});
+await p.locator('.ga img').nth(4).click();await p.waitForTimeout(1500);console.log('full screen',await p.evaluate(()=>document.querySelector('#z1 img').naturalWidth));await p.click('#lx');await p.click('[data-k=fr]');await p.waitForTimeout(500);console.log(await im(),await p.evaluate(()=>document.documentElement.scrollWidth),got.join(', '));await p.close()}
+await b.close();sv.close()})().catch(e=>{console.log(e.message);process.exit(1)})
