@@ -18,8 +18,10 @@ Then open http://localhost:8000. The look-around rooms load three.js from jsDeli
 | --- | --- |
 | `row-house/index.html` | The page. Dimensions, plans and drawings all come from the data at the top of its script. |
 | `row-house/img/` | Rendered pictures: `s00`–`s35` outside, `cg`/`cf`/`ct` ground floor, first floor and terrace (`36` is from above), `pl`/`pk`/`pa`/`pb` room panoramas, and stills. |
+| `row-house/img/hd/` | The same pictures at full size. The page loads one when the view rests, or when you zoom or open it full screen. |
 | `render/` | Blender scripts that make the pictures. |
 | `tests/zoom.js` | Playwright check of rotating, zooming and full-screen viewing, at desktop and phone width. |
+| `tests/sharp.js` | Playwright check that the full-size pictures load. |
 
 ## Render again
 
@@ -33,6 +35,8 @@ python sc4.py cg 800 800 20 "out/cg%02d.png" 0,1,2     # turntable frames
 python sc4.py pl 2560 1280 40 out/pl.png               # room panorama
 python export.py                                       # PNG to the page's JPEG files
 ```
+
+`BPY=<python with bpy> bash render/all.sh` renders every picture at the size the page uses. It takes several hours on 4 cores and skips pictures that already exist, so it can be stopped and started again.
 
 | Script | Views |
 | --- | --- |
