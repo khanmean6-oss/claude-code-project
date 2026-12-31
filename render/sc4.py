@@ -28,10 +28,10 @@ def surf(n,a,b,rough=.7,scale=2,bump=.15,bscale=60,stretch=(1,1,1),metal=0,rnd=0
 WHT=surf('white',(.74,.73,.71),(.82,.81,.79),.75,1.2,.08,180)
 CON=surf('concrete',(.27,.265,.255),(.43,.425,.41),.82,1.6,.25,45)
 CON2=surf('concrete2',(.33,.325,.315),(.5,.49,.47),.85,2.5,.25,45)
-TAUPE=surf('stone',(.33,.27,.21),(.5,.42,.34),.6,2.2,.1,40)
-WDZ=surf('woodz',(.17,.07,.028),(.4,.2,.095),.48,5,.2,30,(9,9,.7),rnd=.22)
-WDY=surf('woody',(.17,.07,.028),(.4,.2,.095),.48,5,.2,30,(9,.7,9),rnd=.22)
-WDX=surf('woodx',(.25,.14,.07),(.5,.32,.18),.45,5,.15,30,(.7,9,9),rnd=.12)
+TAUPE=surf('stone',(.28,.28,.28),(.42,.42,.42),.6,2.2,.1,40)
+WDZ=surf('woodz',(.095,.097,.102),(.2,.203,.21),.48,5,.2,30,(9,9,.7),rnd=.22)
+WDY=surf('woody',(.095,.097,.102),(.2,.203,.21),.48,5,.2,30,(9,.7,9),rnd=.22)
+WDX=surf('woodx',(.13,.132,.137),(.25,.253,.26),.45,5,.15,30,(.7,9,9),rnd=.12)
 DK=surf('dark',(.022,.023,.026),(.032,.033,.037),.38,5,.03,200,spec=.5)
 ASP=surf('asphalt',(.05,.05,.052),(.11,.11,.112),.9,90,.7,260)
 PAV=surf('pave',(.36,.345,.32),(.56,.54,.5),.8,3,.3,70,rnd=.13)
@@ -41,7 +41,7 @@ PVC=surf('pvc',(.78,.79,.79),(.84,.84,.84),.3,3,.01,60)
 BARK=surf('stem',(.1,.09,.04),(.2,.2,.09),.8,30,.5,90)
 FAB=surf('fabric',(.3,.31,.33),(.38,.39,.41),.95,60,.4,300)
 BED=surf('bed',(.7,.68,.64),(.78,.76,.72),.95,20,.2,200)
-FLO=surf('floorw',(.3,.19,.11),(.46,.32,.2),.35,4,.05,40,(9,.7,9))
+FLO=surf('floorw',(.24,.242,.247),(.36,.363,.37),.35,4,.05,40,(9,.7,9))
 def emis(n,c,s):
     m,N,l,o=mat(n);e=N('Emission');e.inputs[0].default_value=(*c,1);e.inputs[1].default_value=s;l(e.outputs[0],o.inputs[0]);return m
 LED=emis('led',(1,.72,.36),7);DOWN=emis('down',(1,.78,.5),14)
@@ -338,7 +338,7 @@ LAWN=texm('lawn','ez/package/src/app/public/grass.jpg',.35,2.7,1.15,.52)
 if VIEW!='front':
     O=tree('oak1','oak','oak',.115,.5,.95,.85);A=tree('ash1','ash','oak',.105,.49,.95,.85)
 box(-4000,Y0+.2 if VIEW=='front' else -4000,8000,8000,-.62,.1,LAWN,0)
-RT=surf('rooft',(.2,.06,.03),(.34,.12,.07),.8,3,.6,20);RG=surf('roofg',(.1,.11,.13),(.17,.18,.2),.7,3,.4,20)
+RT=surf('rooft',(.085,.09,.1),(.15,.155,.17),.8,3,.6,20);RG=surf('roofg',(.1,.11,.13),(.17,.18,.2),.7,3,.4,20)
 def house(x,y,w,d,h,rm):
     box(x,y,w,d,-.5,h+.5,WHT,.02)
     a=x-2.5;V=[(a-.4,y-.4,h),(a+w+.4,y-.4,h),(a+w+.4,y+d+.4,h),(a-.4,y+d+.4,h),(a+w/2,y-.4,h+w*.33),(a+w/2,y+d+.4,h+w*.33)];me=bpy.data.meshes.new('rf');me.from_pydata(V,[],[(0,1,4),(2,3,5),(0,4,5,3),(1,2,5,4),(0,3,2,1)]);ob('rf',me,rm)
@@ -366,9 +366,9 @@ if VIEW in('spin','cg','cf','ct','pl','pa'):
 w=bpy.data.worlds.new('w');sc.world=w;w.use_nodes=True;nt=w.node_tree;nt.nodes.clear();sk=nt.nodes.new('ShaderNodeTexSky');bg=nt.nodes.new('ShaderNodeBackground');ow=nt.nodes.new('ShaderNodeOutputWorld')
 sk.sky_type='MULTIPLE_SCATTERING';sk.sun_disc=False;sk.sun_elevation=math.radians(38);sk.sun_rotation=math.radians(210);sk.altitude=50;bg.inputs[1].default_value=.13
 nt.links.new(sk.outputs[0],bg.inputs[0]);nt.links.new(bg.outputs[0],ow.inputs[0])
-SUN={'front':(-.55,-1,.95),'jas':(-1,-.55,1.25),'hyd':(-1.1,-.15,1.5),'roof':(-.7,-.9,1.2),'rveg':(-.8,.5,1.3),'spin':(-.75,-1,1.25),'cg':(-.8,-.75,1.75),'cf':(-.8,-.75,1.75),'ct':(-.75,-1,1.35),'pl':(.5,-1,.75),'pk':(-.35,1,1.1),'pa':(.55,-1,.7),'pb':(-.45,1,.7),'liv':(.5,-1,.75),'kit':(-.35,1,1.1),'sto':(.5,-1,.8),'st2':(.5,-1,.8),'cut':(.5,-1,.8),'bd1':(.55,-1,.7),'bd2':(-.45,1,.7),'bth':(0,-1,1)}[VIEW]
+SUN={'hid':(-.35,1,1.1),'wc':(0,-1,1),'front':(-.55,-1,.95),'jas':(-1,-.55,1.25),'hyd':(-1.1,-.15,1.5),'roof':(-.7,-.9,1.2),'rveg':(-.8,.5,1.3),'spin':(-.75,-1,1.25),'cg':(-.8,-.75,1.75),'cf':(-.8,-.75,1.75),'ct':(-.75,-1,1.35),'pl':(.5,-1,.75),'pk':(-.35,1,1.1),'pa':(.55,-1,.7),'pb':(-.45,1,.7),'liv':(.5,-1,.75),'kit':(-.35,1,1.1),'sto':(.5,-1,.8),'st2':(.5,-1,.8),'cut':(.5,-1,.8),'bd1':(.55,-1,.7),'bd2':(-.45,1,.7),'bth':(0,-1,1)}[VIEW]
 sl=bpy.data.lights.new('s','SUN');sl.energy=3.6;sl.angle=math.radians(.6);sl.color=(1,.93,.83);so=bpy.data.objects.new('s',sl);sc.collection.objects.link(so);so.rotation_euler=Vector(SUN).to_track_quat('Z','Y').to_euler()
-CAM={'front':((-.9,-16.2,1.55),(.02,-1.5,3.75),39),'jas':((.62,-3.95,1.28),(1.85,-1.45,.38),30),'hyd':((1.75,13.66,1.5),(-.35,14.62,.5),19),'roof':((-1.9,.45,TZ+1.65),(.6,4.6,TZ+.95),20),'rveg':((1.9,12.9,TZ+1.7),(-.5,8.6,TZ+.6),21),'spin':((0,-22,7),(0,4.8,3.6),38),'cg':((0,-22,7),(0,4.8,3.6),42),'cf':((0,-22,7),(0,4.8,3.6),40),'ct':((0,-22,7),(0,4.8,3.6),36),'pl':((.35,3.1,1.5),(.35,9,1.5),20),'pk':((.55,10.35,1.5),(.55,14,1.5),20),'pa':((.75,2.6,M+1.5),(.75,9,M+1.5),20),'pb':((.75,11.4,M+1.5),(.75,19,M+1.5),20),'liv':((1.95,.5,1.5),(-1.15,5.0,1.05),19),'kit':((.42,9.05,1.55),(.02,12.6,1.1),18),'sto':((.75,3.35,1.45),(-.72,6.4,.78),24),'cut':((1.55,2.2,1.5),(-.5,6.9,1.75),21),'st2':((1.35,10.35,1.5),(.35,7.9,1.12),20),'bd1':((1.35,4.08,M+1.55),(-1.35,1.0,M+.95),19),'bd2':((1.4,9.86,M+1.55),(-1.3,12.9,M+.95),19),'bth':((.08,4.42,M+1.5),(-1.35,5.75,M+1.0),16)}[VIEW]
+CAM={'front':((-.9,-16.2,1.55),(.02,-1.5,3.75),39),'jas':((.62,-3.95,1.28),(1.85,-1.45,.38),30),'hid':((1.95,9.62,1.5),(.72,7.75,1.3),16),'wc':((.93,7.1,1.55),(-1.3,7.68,.72),15),'hyd':((1.75,13.66,1.5),(-.35,14.62,.5),19),'roof':((-1.9,.45,TZ+1.65),(.6,4.6,TZ+.95),20),'rveg':((1.9,12.9,TZ+1.7),(-.5,8.6,TZ+.6),21),'spin':((0,-22,7),(0,4.8,3.6),38),'cg':((0,-22,7),(0,4.8,3.6),42),'cf':((0,-22,7),(0,4.8,3.6),40),'ct':((0,-22,7),(0,4.8,3.6),36),'pl':((.35,3.1,1.5),(.35,9,1.5),20),'pk':((.55,10.35,1.5),(.55,14,1.5),20),'pa':((.75,2.6,M+1.5),(.75,9,M+1.5),20),'pb':((.75,11.4,M+1.5),(.75,19,M+1.5),20),'liv':((1.95,.5,1.5),(-1.15,5.0,1.05),19),'kit':((.42,9.05,1.55),(.02,12.6,1.1),18),'sto':((.75,3.35,1.45),(-.72,6.4,.78),24),'cut':((1.55,2.2,1.5),(-.5,6.9,1.75),21),'st2':((1.35,10.35,1.5),(.35,7.9,1.12),20),'bd1':((1.35,4.08,M+1.55),(-1.35,1.0,M+.95),19),'bd2':((1.4,9.86,M+1.55),(-1.3,12.9,M+.95),19),'bth':((.08,4.42,M+1.5),(-1.35,5.75,M+1.0),16)}[VIEW]
 cd=bpy.data.cameras.new('c');cd.lens=CAM[2];cd.clip_start=.03;cd.clip_end=20000;co=bpy.data.objects.new('c',cd);sc.collection.objects.link(co);co.location=CAM[0];co.rotation_euler=(Vector(CAM[1])-Vector(CAM[0])).to_track_quat('-Z','Y').to_euler();sc.camera=co
 if VIEW=='front':
     co.rotation_euler=(math.pi/2,0,-math.atan2(CAM[1][0]-CAM[0][0],CAM[1][1]-CAM[0][1]));cd.shift_y=.27
@@ -376,7 +376,7 @@ if VIEW in('jas','hyd'):cd.dof.use_dof=True;cd.dof.focus_distance=1.9;cd.dof.ape
 r=sc.render;r.engine='CYCLES';c=sc.cycles;c.samples=SPP;c.use_adaptive_sampling=True;c.adaptive_threshold=.02;c.use_denoising=True;c.max_bounces=9;c.diffuse_bounces=5;c.transparent_max_bounces=24;c.caustics_reflective=False;c.caustics_refractive=False;c.sample_clamp_indirect=6
 r.resolution_x=RX;r.resolution_y=RY;r.image_settings.file_format='PNG';r.filepath=OUT;r.use_persistent_data=False
 # Bright, clean daylight grade: exposure per view, cooler shadows warmed outdoors, sharper pixel filter
-v_=sc.view_settings;v_.view_transform='AgX';IN=VIEW in('liv','kit','sto','st2','cut','bd1','bd2','bth','pl','pk','pa','pb');v_.look='AgX - Medium High Contrast'
+v_=sc.view_settings;v_.view_transform='AgX';IN=VIEW in('hid','wc','liv','kit','sto','st2','cut','bd1','bd2','bth','pl','pk','pa','pb');v_.look='AgX - Medium High Contrast'
 v_.exposure={'hyd':1.2,'jas':1.1,'front':.95,'spin':.95,'cg':1.1,'cf':1.1,'ct':.95,'pl':1.0,'pk':1.0,'pa':1.0,'pb':1.0}.get(VIEW,1.2 if IN else .9)
 v_.use_white_balance=True;v_.white_balance_temperature=6600 if IN else 7000;c.filter_width=1.15
 import os

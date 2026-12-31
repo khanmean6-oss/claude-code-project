@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;600;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0d1a2c);--ink:light-dark(#10243f,#eef3fa);--hero:light-dark(#c9defa,#14263f);--soft:light-dark(#eceef1,#1a2737);--line:light-dark(#10243f33,#eef3fa33);--blue:light-dark(#1d4e89,#8fc0f5);--red:light-dark(#c2351b,#ff9478);--wall:light-dark(#10243f,#dfe8f4);--fur:light-dark(#fff,#0d1a2c);
---liv:light-dark(#fde9a9,#5a4a1c);--bed:light-dark(#cfe1f6,#234670);--kit:light-dark(#f9cdbd,#6b3526);--bath:light-dark(#d9d9e6,#3b4056);--well:light-dark(#cdebc6,#27563a);--hall:light-dark(#f0f1f4,#1c2d45);--flo:light-dark(#dfeedd,#27563a);--bal:light-dark(#dbeef0,#234b55)}
+--liv:light-dark(#fde9a9,#5a4a1c);--bed:light-dark(#cfe1f6,#234670);--kit:light-dark(#d5dae1,#4d525b);--bath:light-dark(#d9d9e6,#3b4056);--well:light-dark(#cdebc6,#27563a);--hall:light-dark(#f0f1f4,#1c2d45);--flo:light-dark(#dfeedd,#27563a);--bal:light-dark(#dbeef0,#234b55)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}.scroll{overflow-x:auto}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 'Kantumruy Pro','Khmer OS','Noto Sans Khmer',sans-serif;overflow-x:clip}
@@ -16,7 +16,7 @@ h3{font-size:18px;margin:0}p{margin:0 0 12px;max-width:62ch}
 .hero{background:var(--hero)}.hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:center}
 .fig{display:flex;flex-wrap:wrap;gap:8px 28px;margin:20px 0 0;padding:0}.fig div{display:flex;flex-direction:column-reverse}.fig dd{margin:0;font-size:30px;font-weight:700;line-height:1.3}.fig dt{font-size:14px}
 #v{position:relative;height:clamp(420px,56vw,680px);border-radius:6px;overflow:hidden;background:#cfc8bf}#v canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}#v:focus-visible{outline:3px solid var(--red);outline-offset:2px}#vw{position:relative}.zs{overflow:hidden;border-radius:6px;touch-action:pan-y}.zs.zd{touch-action:none}.zs.zd>*{cursor:grab!important;touch-action:none!important}.zs>*{transform-origin:0 0}.zb{position:absolute;top:12px;right:12px;display:flex;gap:8px;z-index:2}.zb button{background:#fff;color:#12233f;border-color:#12233f;min-width:44px;padding:4px 10px;font-size:20px;line-height:1.3}.zb button:disabled{opacity:.45;cursor:default}#lx{font-size:15px}.ga img{cursor:zoom-in}.ga img:focus-visible{outline:3px solid var(--red);outline-offset:2px}.pz{display:block;margin:8px auto 0}dialog{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--bg);color:var(--ink)}#z1{width:100%;height:100%;border-radius:0;touch-action:none}#z1>*{display:block;width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-select:none}.bl{margin:16px 0 0;font-weight:700}
-#ph{position:relative}#ph img{display:block;width:100%;height:clamp(420px,56vw,680px);object-fit:cover;object-position:50% 62%;border-radius:6px;user-select:none;-webkit-user-select:none}#ph.sp img{cursor:ew-resize;touch-action:pan-y;object-position:50% 50%;height:auto;aspect-ratio:1}#an{position:absolute;left:16px;right:16px;bottom:8px;width:calc(100% - 32px);height:44px;accent-color:#a5673f}[hidden]{display:none!important}#hint{font-size:14px;margin:8px 0 0}.ga{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(16px,2.5vw,32px);margin-top:16px}.ga figure{margin:0}.ga img{display:block;width:100%;height:auto;border-radius:6px}.ga figcaption{margin-top:8px;font-size:15px}.ga b{display:block;font-size:17px}.cr{font-size:14px;margin-top:20px}.cr a{color:inherit}
+#ph{position:relative}#ph img{display:block;width:100%;height:clamp(420px,56vw,680px);object-fit:cover;object-position:50% 62%;border-radius:6px;user-select:none;-webkit-user-select:none}#ph.sp img{cursor:ew-resize;touch-action:pan-y;object-position:50% 50%;height:auto;aspect-ratio:1}#an{position:absolute;left:16px;right:16px;bottom:8px;width:calc(100% - 32px);height:44px;accent-color:#6a6e75}[hidden]{display:none!important}#hint{font-size:14px;margin:8px 0 0}.ga{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(16px,2.5vw,32px);margin-top:16px}.ga figure{margin:0}.ga img{display:block;width:100%;height:auto;border-radius:6px}.ga figcaption{margin-top:8px;font-size:15px}.ga b{display:block;font-size:17px}.cr{font-size:14px;margin-top:20px}.cr a{color:inherit}
 .btn{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}button{font:600 15px/1.4 inherit;font-family:inherit;min-height:44px;padding:8px 16px;border:2px solid var(--ink);border-radius:6px;background:transparent;color:inherit;cursor:pointer}button[aria-pressed=true]{background:var(--ink);color:var(--hero)}button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,32px);align-items:start}svg{display:block;width:100%;height:auto;font-family:inherit}
 ul.r{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,5vw,64px)}.plan h3{text-align:center}ul.r li{padding:12px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:2px 12px;align-items:baseline}ul.r i{width:16px;height:16px;border:1px solid var(--ink);align-self:center}ul.r b{white-space:nowrap}ul.r p{grid-column:2/4;margin:0;font-size:15px}
@@ -29,7 +29,7 @@ table{border-collapse:collapse;width:100%;margin-top:10px}td,th{text-align:start
 </style></head><body>
 <section class="band hero"><div class="in"><div>
 <h1>ផ្ទះល្វែងលើដី 5×20 ម៉ែត្រ</h1>
-<p>មុខផ្ទះទំនើប៖ ស៊ុមប្រផេះខ្ពស់ ពិដានឈើមានភ្លើង រុក្ខជាតិលើទេរ៉ាស់ និងទ្វាររបងឈើលាយខ្មៅ។ ខាងមុខមានចំណតឡាន ផ្កាម្លិះ និងបន្លែ។ បន្ទប់ទទួលភ្ញៀវបើកដោយទ្វាររូតពេញទទឹងផ្ទះ ហើយខាងក្រោយជាសួនបន្លែលើទឹក។ ជាន់ទី 1 មានបន្ទប់គេងពីរ និងវេរ៉ង់ដា។ ជណ្តើរកញ្ចក់មានភ្លើងក្រោមកាំ ឡើងដល់ដំបូលទេរ៉ាស់ ដែលមានសួនផ្កាខាងមុខ និងសួនបន្លែខាងក្រោយ។</p>
+<p>មុខផ្ទះទំនើប៖ ស៊ុមប្រផេះខ្ពស់ ពិដានឈើមានភ្លើង រុក្ខជាតិលើទេរ៉ាស់ និងទ្វាររបងប្រផេះក្រមៅ។ ខាងមុខមានចំណតឡាន ផ្កាម្លិះ និងបន្លែ។ បន្ទប់ទទួលភ្ញៀវបើកដោយទ្វាររូតពេញទទឹងផ្ទះ ហើយខាងក្រោយជាសួនបន្លែលើទឹក។ ជាន់ទី 1 មានបន្ទប់គេងពីរ និងវេរ៉ង់ដា។ ជណ្តើរកញ្ចក់មានភ្លើងក្រោមកាំ ឡើងដល់ដំបូលទេរ៉ាស់ ដែលមានសួនផ្កាខាងមុខ និងសួនបន្លែខាងក្រោយ។</p>
 <dl class="fig"><div><dt>ដីសរុប</dt><dd>100 m²</dd></div><div><dt>ទេរ៉ាស់</dt><dd>56.6 m²</dd></div><div><dt>បន្ទប់គេង</dt><dd>2</dd></div><div><dt>បន្ទប់ទឹក</dt><dd>3</dd></div></dl>
 </div><div><div id="vw"><div id="ph"><div class="zs" id="z0"><img id="im" src="img/front.jpg" width="1400" height="1550" alt="រូបដូចពិតនៃមុខផ្ទះ មើលពីផ្លូវ" draggable="false"></div><input id="an" type="range" min="0" max="35" value="2" aria-label="បង្វិលផ្ទះ 360 ដឺក្រេ" hidden></div>
 <div id="v" role="img" tabindex="0" aria-label="រូបជុំវិញក្នុងបន្ទប់ អូស ឬចុចព្រួញដើម្បីមើល" hidden></div><div class="zb"><button id="zi" aria-label="ពង្រីក">+</button><button id="zo" aria-label="បង្រួម">−</button></div></div><p id="hint" aria-live="polite">រូបគណនាពីម៉ូដែល 3D តាមទំហំប្លង់។</p>
@@ -54,8 +54,10 @@ table{border-collapse:collapse;width:100%;margin-top:10px}td,th{text-align:start
 <section class="band soft"><div class="in"><h2>ជណ្តើរ និងទូក្រោមជណ្តើរ</h2><p>ជណ្តើរកញ្ចក់បើកចំហ មានភ្លើងក្រោមកាំនីមួយៗ។ ខាងក្រោមជាទូជាប់ មានទ្វារបិទរាបស្មើ គ្មានអ្វីលយចេញមកផ្លូវដើរ។</p><div class="ga">
 <figure><img src="img/storecut.jpg" width="1280" height="960" loading="lazy" alt="ជណ្តើរកញ្ចក់មានភ្លើង មើលពីបន្ទប់ទទួលភ្ញៀវ ទូខាងក្រោមបិទទ្វារ"><figcaption><b>ជណ្តើរថ្មី</b>កញ្ចក់ខ្មៅថ្លា បង្កាន់ដៃខ្មៅ កាំថ្មភ្លឺ និងភ្លើងបន្ទាត់លើជញ្ជាំង។</figcaption></figure>
 <figure><img src="img/store.jpg" width="1280" height="960" loading="lazy" alt="ទូក្រោមជណ្តើរបើកទ្វារ ឃើញប្រអប់រៀបជាជួរ"><figcaption><b>ទូខាងបន្ទប់ទទួលភ្ញៀវ</b>បើកទ្វារឃើញប្រអប់រៀបជាជួរ។ បិទវិញមើលដូចជញ្ជាំងរាប។</figcaption></figure>
+<figure><img src="img/hidden.jpg" width="1280" height="960" loading="lazy" alt="ជញ្ជាំងបន្ទះប្រផេះក្រោយជណ្តើរ មានទ្វារបន្ទប់ទឹកលាក់ក្នុងនោះ"><figcaption><b>ទ្វារបន្ទប់ទឹកលាក់</b>ទ្វារជាបន្ទះមួយក្នុងជញ្ជាំង គ្មានស៊ុម គ្មានដៃទាញ។ រុញតិចៗ បើកភ្លាម។</figcaption></figure>
+<figure><img src="img/bath1.jpg" width="1280" height="960" loading="lazy" alt="ខាងក្នុងបន្ទប់ទឹកក្រោមជណ្តើរ"><figcaption><b>បន្ទប់ទឹក 1 ក្រោមជណ្តើរ</b>2.60 × 1.10 ម៉ែត្រ។ ឡាបូ កន្លែងងូត និងបង្គន់រៀបជាជួរ។</figcaption></figure>
 </div><h3 style="margin-top:28px">ប្លង់វិមាត្រ (ម៉ែត្រ)</h3><div class="scroll"><svg id="k" viewBox="-70 -30 1160 540" style="min-width:860px" role="img" aria-label="ប្លង់ពីលើ និងទិដ្ឋភាពមុខនៃទូក្រោមជណ្តើរ"></svg></div>
-<div class="n"><div><h3>1. ទូទាប 5 ទ្វារ</h3><p>វែង 2.65 ម៉ែត្រ ជ្រៅ 0.84 ម៉ែត្រ ខ្ពស់បំផុត 1.55 ម៉ែត្រ កាត់តាមជម្រាលជណ្តើរ។ ដាក់ប្រអប់ធំ ស្បែកជើង និងអង្ករ។</p></div>
+<div class="n"><div><h3>1. ទូទាប 5 ទ្វារ</h3><p>វែង 2.65 ម៉ែត្រ ជ្រៅ 0.84 ម៉ែត្រ ខ្ពស់បំផុត 1.55 ម៉ែត្រ កាត់តាមជម្រាលជណ្តើរ។ ដាក់ប្រអប់ធំ ស្បែកជើង និងអង្ករ។ ទ្វារទី 1 នៅជាប់ជញ្ជាំង មានជម្រៅវែង 2.10 ម៉ែត្រ សម្រាប់វ៉ាលី ឬជណ្តើរតូច។</p></div>
 <div><h3>2. ផ្លូវដើរទំនេរ</h3><p>ច្រកដើរទទឹង 1.22 ម៉ែត្រ គ្មានទ្វារ ឬទូលយចូល។ ទ្វារទូលយតែពេលបើក មិនលើស 0.57 ម៉ែត្រ។</p></div>
 <div><h3>របៀបរៀបឥវ៉ាន់</h3><p>ប្រើប្រអប់ទំហំ និងពណ៌ដូចគ្នា បិទស្លាកឈ្មោះ។ របស់ធ្ងន់ដាក់ក្រោម របស់ប្រើញឹកញាប់ដាក់កម្ពស់ដៃ។</p></div></div></div></section>
 
@@ -76,9 +78,9 @@ table{border-collapse:collapse;width:100%;margin-top:10px}td,th{text-align:start
 <section class="band soft"><div class="in"><h2>ចំណុចត្រូវសម្រេចមុនសាងសង់</h2><div class="n">
 <div><h3>ស៊ុមមុខផ្ទះ និងទេរ៉ាស់</h3><p>វេរ៉ង់ដា និងទេរ៉ាស់ខាងលើលយ 1.20 ម៉ែត្រ ហើយមានដំបូលខាងលើទៀត។ វិស្វករត្រូវគណនាទម្ងន់ទាំងនេះ រួមទាំងថ្នាលរុក្ខជាតិ និងខ្យល់បក់រើ។</p></div>
 <div><h3>ជញ្ជាំងដកចេញក្បែរជណ្តើរ</h3><p>ជណ្តើរបើកចំហ ដូច្នេះដកជញ្ជាំងជាន់ផ្ទាល់ដីប្រវែង 3.38 ម៉ែត្រ។ ត្រូវមានធ្នឹមទ្រជញ្ជាំងជាន់ទី 1 នៅពីលើ។</p></div>
-<div><h3>បន្ទប់ទឹកក្រោមជណ្តើរ</h3><p>ពិដានជម្រាលពី 1.58 ម៉ែត្រ ក្រោមកន្លែងឈប់សម្រាក។ ត្រង់បង្គន់ខ្ពស់ប្រហែល 2.00 ម៉ែត្រ និងត្រង់ឡាបូប្រហែល 2.40 ម៉ែត្រ។ ត្រូវការពារទឹកជ្រាបក្រោមកាំ និងមានកង្ហារបឺតខ្យល់។</p></div>
+<div><h3>បន្ទប់ទឹកក្រោមជណ្តើរ</h3><p>ពិដានជម្រាល៖ ពីលើធុងបង្គន់ 1.58 ម៉ែត្រ កន្លែងឈរមុខបង្គន់ប្រហែល 2.00 កន្លែងងូតប្រហែល 2.10–2.40 និងត្រង់ទ្វារប្រហែល 3.00 ម៉ែត្រ។ កន្លែងងូតនៅកណ្តាល ដូច្នេះត្រូវមានជម្រាលទៅរន្ធទឹក និងការ៉ូមិនរអិល។ ត្រូវការពារទឹកជ្រាបក្រោមកាំ និងមានកង្ហារបឺតខ្យល់។</p></div>
 <div><h3>កញ្ចក់ និងភ្លើងជណ្តើរ</h3><p>ប្រើកញ្ចក់ពីរជាន់មានសុវត្ថិភាព (laminated tempered) ចាប់ជាប់រឹងមាំ។ កាំថ្មត្រូវមានគែមកុំឱ្យរអិល។ ភ្លើង LED ប្រើតង់ស្យុងទាប និងបើកដោយឧបករណ៍ចាប់ចលនា។</p></div>
-<div><h3>បន្ទះឈើ</h3><p>ធ្វើពីគ្រោងដែក បិទបន្ទះ WPC ឬអាលុយមីញ៉ូមពណ៌ឈើ ព្រោះឈើពិតឆាប់ខូចក្រោមថ្ងៃ និងភ្លៀង។</p></div>
+<div><h3>បន្ទះឈើ</h3><p>ធ្វើពីគ្រោងដែក បិទបន្ទះ WPC ឬអាលុយមីញ៉ូមពណ៌ប្រផេះក្រមៅ ព្រោះឈើពិតឆាប់ខូចក្រោមថ្ងៃ និងភ្លៀង។</p></div>
 <div><h3>ទំហំឡាន</h3><p>ចំណតសមនឹងឡានប្រវែងប្រហែល 4.60 ម៉ែត្រ។ ឡានភីកអាប់ប្រវែងប្រហែល 5.30 ម៉ែត្រ ចតមិនចុះទេ បើមិនបន្ថយប្រវែងបន្ទប់ទទួលភ្ញៀវ។</p></div>
 <div><h3>សួនបន្លែលើទឹក</h3><p>ត្រូវមានព្រីភ្លើងការពារទឹក ក្បាលម៉ាស៊ីនទឹក និងរន្ធបង្ហូរ។ ដីក្រោយជ្រៅតែ 1.30 ម៉ែត្រ ដូច្នេះសូមពិនិត្យថាទទួលពន្លឺថ្ងៃគ្រប់គ្រាន់។</p></div>
 <div><h3>ធ្នឹមលើទ្វាររូត</h3><p>ទ្វារពេញទទឹងមានន័យថាគ្មានសសរកណ្តាលខាងមុខ។ ធ្នឹមប្រវែង 4.60 ម៉ែត្រ ត្រូវទ្រជាន់ទី 1 និងវេរ៉ង់ដា។</p></div>
@@ -94,20 +96,20 @@ table{border-collapse:collapse;width:100%;margin-top:10px}td,th{text-align:start
 <script>{
 const $=i=>document.getElementById(i),L=13.5,M=3.5,TZ=6.85,GO=.27,Y0=-5.2,YE=14.8,BA=1.2;
 // Metres. x: left to right, y: front (0) to back (13.5). Room: name, colour, x, y, w, d, 3D colour, note, plan label x,y
-const HALL=[[[3.58,5.9,1.22,2.9]],[[3.58,6,1.22,1.9]],[[3.58,6,1.22,1.9]]];
+const HALL=[[[3.58,5.9,1.22,2.3]],[[3.58,6,1.22,1.9]],[[3.58,6,1.22,1.9]]];
 const F=[{rooms:[
 ['បន្ទប់ទទួលភ្ញៀវ','liv',.2,.2,4.6,5.7,0xf3d98b,'សាឡុង ទូរទស្សន៍ និងកន្លែងទំនេរធំ។ បើកចំហទៅជណ្តើរ។',3,2.9],
-['ចង្ក្រានបាយ និងតុបាយ','kit',.2,8.8,4.6,4.5,0xeeb29d,'បើកចំហ ពេញទទឹងផ្ទះ។ តុបាយ 6 កៅអី តុចង្ក្រាន 2.8 ម៉ែត្រ ទូទឹកកក។ ខាងក្រោយមានបង្អួច 1 និងទ្វារ 1។ លើចង្ក្រានត្រូវដាក់ម៉ាស៊ីនបឺតផ្សែង។',2.1,10.2],
-['បន្ទប់ទឹក 1','bath',.2,7,3.3,1.7,0xc5c6d8,'ជាប់ជណ្តើរ គ្មានចន្លោះនៅសល់។ បង្គន់ និងឡាបូនៅក្រោមជណ្តើរត្រង់កន្លែងខ្ពស់ កន្លែងងូតនៅត្រង់ពិដានពេញ ហើយម៉ាស៊ីនបោកខោអាវនៅត្រង់កន្លែងទាប។',2.2,8.3]],
+['ចង្ក្រានបាយ និងតុបាយ','kit',.2,8.2,4.6,5.1,0xeeb29d,'បើកចំហ ពេញទទឹងផ្ទះ។ តុបាយ 6 កៅអី តុចង្ក្រាន 2.8 ម៉ែត្រ ទូទឹកកក។ ខាងក្រោយមានបង្អួច 1 និងទ្វារ 1។ លើចង្ក្រានត្រូវដាក់ម៉ាស៊ីនបឺតផ្សែង។',2.1,10.2],
+['បន្ទប់ទឹក 1','bath',.9,7,2.6,1.1,0xc5c6d8,'តូចល្មម លាក់ក្រោមជណ្តើរទាំងស្រុង។ ទ្វាររាបស្មើនឹងបន្ទះជញ្ជាំង មើលមិនដឹងថាជាបន្ទប់ទឹក។ ចូលទៅមានឡាបូ កន្លែងងូត និងបង្គន់នៅខាងក្នុងបំផុត។',2.2,7.3]],
 // Wall: x, y, w, d, openings [from, to, sill, head]
 walls:[[0,0,.2,L,[]],[4.8,0,.2,L,[]],
 [.2,0,4.6,.2,[[.2,4.8,0,2.6]]],[.2,13.3,4.6,.2,[[.8,2.6,.9,2.4],[3.15,3.95,0,2.1]]],
-[.2,6.9,3.38,.1,[]],[3.5,6.9,.08,1.8,[[7.95,8.65,0,2.1]]],[.2,8.7,3.38,.1,[]]],
-fur:[],sw:[[3.5,7.95,-1,0,0,1,.7],[3.15,13.3,0,-1,1,0,.8]],
-dy:[[.2,5.9],[6,6.9],[7,8.7],[8.8,13.3]]},
-{rooms:[['បន្ទប់គេង 1','bed',.2,.2,4.6,4,0xa9c8ea,'ខាងមុខ មានទ្វារកញ្ចក់ធំទៅវេរ៉ង់ដា និងបង្អួចតូច 1។ គ្រែ 1.8×2.0 ទូខោអាវ 1.6 ម៉ែត្រក្បែរទ្វារ។ ទ្វារបើកចេញទៅជណ្តើរផ្ទាល់។',3.2,2,[2.8,4.2,2,1.7]],
+[.8,6.9,2.78,.1,[]],[.8,7,.1,1.1,[]],[3.5,6.9,.08,1.2,[[7.15,7.85,0,2.1]]],[.2,8.1,3.38,.1,[]]],
+fur:[],sw:[[3.5,7.15,-1,0,0,1,.7],[3.15,13.3,0,-1,1,0,.8]],
+dy:[[.2,5.9],[6,6.9],[7,8.1],[8.2,13.3]]},
+{rooms:[['បន្ទប់គេង 1','bed',.2,.2,4.6,4,0xa9c8ea,'ខាងមុខ មានទ្វារកញ្ចក់ធំទៅវេរ៉ង់ដា និងបង្អួចតូច 1។ គ្រែ 1.8×2.0 ទ្វារបើកចេញទៅជណ្តើរផ្ទាល់។',3.2,2,[2.8,4.2,2,1.7]],
 ['បន្ទប់ទឹក 2','bath',.2,4.3,2.5,1.6,0xc5c6d8,'ចូលពីបន្ទប់គេង 1។',1.05,4.75],
-['បន្ទប់គេង 2','bed',.2,9.7,4.6,3.6,0xa9c8ea,'ខាងក្រោយ មានបង្អួច 1 ត្រង់គ្នា និងទំហំស្មើបង្អួចផ្ទះបាយ។ គ្រែ 1.8×2.0 ទូខោអាវ 1.6 ម៉ែត្រក្បែរទ្វារ។ ទ្វារបើកចេញទៅជណ្តើរផ្ទាល់។',3.2,11.8,[2.8,8,2,1.7]],
+['បន្ទប់គេង 2','bed',.2,9.7,4.6,3.6,0xa9c8ea,'ខាងក្រោយ មានបង្អួច 1 ត្រង់គ្នា និងទំហំស្មើបង្អួចផ្ទះបាយ។ គ្រែ 1.8×2.0 ទ្វារបើកចេញទៅជណ្តើរផ្ទាល់។',3.2,11.8,[2.8,8,2,1.7]],
 ['បន្ទប់ទឹក 3','bath',.2,8,2.5,1.6,0xc5c6d8,'ចូលពីបន្ទប់គេង 2។',1.05,9.15]],
 walls:[[0,0,.2,L,[]],[4.8,0,.2,L,[]],[.2,0,4.6,.2,[[1.2,3,0,2.7],[3.85,4.45,.9,2.7]]],[.2,13.3,4.6,.2,[[.8,2.6,.9,2.4]]],
 [.2,4.2,2.6,.1,[[1.9,2.6,0,2.1]]],[2.7,4.3,.1,1.6,[]],[.2,5.9,4.6,.1,[[3.9,4.7,0,2.1]]],[.2,7.9,4.6,.1,[[3.9,4.7,0,2.1]]],[2.7,8,.1,1.6,[]],[.2,9.6,2.6,.1,[[1.9,2.6,0,2.1]]]],
@@ -128,12 +130,12 @@ const W=0xffffff,B=0x1d4e89,T=0xa86b3c,G=0x3f8f4a,Y1=0xf7c02f;
 F[0].fur=[[.25,1.8,.8,2,.42,B],[.25,1.8,.2,2,.8,B],[1.35,2.35,.5,.9,.38,T],[1.45,.7,.78,.88,.42,B],[4.5,2.05,.28,1.5,.5,T],
 [.8,11.1,1.7,.9,.75,T],...[.85,1.45,2.05].flatMap(x=>[[x,10.65,.42,.4,.45,B],[x,12.05,.42,.4,.45,B]]),
 [4.18,9.75,.6,.6,1.7,0xd5dbe3],[4.18,10.45,.6,2.8,.85,W],[4.28,10.8,.4,.6,.88,0x222c3a],[4.28,12.2,.4,.5,.88,0x8899aa],
-[1.75,7.02,.4,.65,.42,W],[2.45,7.02,.8,.46,.8,W],[.24,7.12,.6,.6,.86,W]];
-F[1].fur=[[.22,1.1,2,1.8,.45,W],[.3,1.3,.4,.6,.55,Y1],[.3,2.1,.4,.6,.55,Y1],[2.82,4.32,.58,1.56,2,T],[4.42,1.35,.37,1.5,.45,T],
-[.22,10.7,2,1.8,.45,W],[.3,10.9,.4,.6,.55,Y1],[.3,11.7,.4,.6,.55,Y1],[2.82,8.02,.58,1.56,2,T],[4.42,10.85,.37,1.5,.45,T],
+[.92,7.36,.68,.38,.42,W],[2.5,7.78,.55,.31,.8,W]];
+F[1].fur=[[.22,1.1,2,1.8,.45,W],[.3,1.3,.4,.6,.55,Y1],[.3,2.1,.4,.6,.55,Y1],[4.42,1.35,.37,1.5,.45,T],
+[.22,10.7,2,1.8,.45,W],[.3,10.9,.4,.6,.55,Y1],[.3,11.7,.4,.6,.55,Y1],[4.42,10.85,.37,1.5,.45,T],
 [1.25,5.23,.4,.65,.42,W],[1.85,5.45,.5,.42,.8,W],[1.25,8.02,.4,.65,.42,W],[1.85,8.02,.5,.42,.8,W]];
 F[2].fur=[[2.05,2.75,.9,.9,.75,T],[2.29,2.25,.42,.4,.45,B],[2.29,3.75,.42,.4,.45,B],[1.55,2.99,.4,.42,.45,B],[3.05,2.99,.4,.42,.45,B]];
-const SHOW=[[[.2,7.9,1,.8]],[[.2,4.3,.95,1.6],[.2,8,.95,1.6]],[]];
+const SHOW=[[[1.65,7.03,.8,1.04]],[[.2,4.3,.95,1.6],[.2,8,.95,1.6]],[]];
 // Stair: 10 risers to a half landing at the left wall, 10 back
 const S0=3.58,LX=.2,LW=.95,FA=6,FB=7,FW=.9;
 const riser=z=>(z?TZ-M:M)/20,steps=z=>{const o=[],RI=riser(z);for(let i=1;i<10;i++)o.push([S0-i*GO,FA,GO,FW,z+i*RI]);o.push([LX,FA,LW,1.9,z+10*RI]);for(let i=1;i<10;i++)o.push([LX+LW+(i-1)*GO,FB,GO,FW,z+(10+i)*RI]);return o};
@@ -192,16 +194,16 @@ plan(0,'p');plan(1,'q');plan(2,'u');
 // Long section, front at the left; heights above ground floor level
 const Z=v=>+((10.3-v)*100).toFixed(1),sr=(y,z,w,h,a)=>`<rect x="${X(y)}" y="${Z(z+h)}" width="${X(w)}" height="${X(h)}" ${a}/>`,wa='fill="var(--wall)"',gl='fill="var(--bg)" stroke="var(--blue)" stroke-width="4"';
 let c=sr(6,0,1.9,9.25,'fill="var(--hall)"');
-for(const l of[0,1])for(const r of F[l].rooms)c+=(!l&&r[1]=='bath'?sr(7,0,.9,1.58,'fill="var(--bath)"')+sr(7.9,0,.8,3.35,'fill="var(--bath)"'):sr(r[3],l*M,r[5],l?3.2:3.35,`fill="var(--${r[1]})"`))+tx(X(!l&&r[1]=='bath'?7.86:r[3]+r[5]/2),Z(!l&&r[1]=='bath'?.75:l*M+1.7),r[0],'font-weight="700"');
+for(const l of[0,1])for(const r of F[l].rooms)c+=(!l&&r[1]=='bath'?sr(7,0,.9,1.58,'fill="var(--bath)"')+sr(7.9,0,.2,3.35,'fill="var(--bath)"'):sr(r[3],l*M,r[5],l?3.2:3.35,`fill="var(--${r[1]})"`))+tx(X(!l&&r[1]=='bath'?7.5:r[3]+r[5]/2),Z(!l&&r[1]=='bath'?.75:l*M+1.7),r[0],'font-weight="700"');
 for(const z of[0,M])for(const q of steps(z))c+=sr(q[1],q[4]-riser(z),q[3],riser(z),'fill="var(--bg)" stroke="var(--ink)" stroke-width="2"');
 c+=sr(Y0-.2,-.45,20.4,.15,wa)+sr(0,-.3,L,.3,wa)+sr(0,3.35,6,.15,wa)+sr(7.9,3.35,5.6,.15,wa)+sr(-BA,6.62,7.2,.23,wa)+sr(7.9,6.7,5.6,.15,wa)+sr(0,0,.2,6.7,wa)+sr(13.3,0,.2,7.95,wa);
-c+=sr(4.2,M,.1,3.2,wa);for(const y of[5.9,7.9])c+=(y<6?sr(y,3.1,.1,6.15,wa):sr(y,1.6,.1,7.65,wa))+sr(y,TZ+.9,.1,1.2,gl);c+=sr(9.6,3.35,.1,3.35,wa)+sr(8.7,0,.1,3.35,wa)+sr(6.9,0,.1,1.58,wa)+sr(5.3,9.25,3.3,.15,wa);
-for(const b of[BED[0],BED[2]]){for(let y=b[1];y<=b[1]+b[3]+.01;y+=b[3]/6)c+=sr(y-.015,TZ,.03,1.8,'fill="var(--ink)" opacity=".4"');for(const z of[.8,1.3,1.77])c+=sr(b[1],TZ+z,b[3],.03,'fill="var(--ink)" opacity=".4"');for(const d of dots(b))c+=`<circle cx="${X(d[1])}" cy="${Z(TZ+.5+(d[2]%2)*.12)}" r="${b[4]?13:16}" fill="${b[4]?(d[2]%3?'#d6336c':'#e0a100'):'#3f8f4a'}"/>`;c+=sr(b[1],TZ,b[3],.4,'fill="#a86b3c"')}
+c+=sr(4.2,M,.1,3.2,wa);for(const y of[5.9,7.9])c+=(y<6?sr(y,3.1,.1,6.15,wa):sr(y,1.6,.1,7.65,wa))+sr(y,TZ+.9,.1,1.2,gl);c+=sr(9.6,3.35,.1,3.35,wa)+sr(8.1,0,.1,3.35,wa)+sr(6.9,0,.1,1.58,wa)+sr(5.3,9.25,3.3,.15,wa);
+for(const b of[BED[0],BED[2]]){for(let y=b[1];y<=b[1]+b[3]+.01;y+=b[3]/6)c+=sr(y-.015,TZ,.03,1.8,'fill="var(--ink)" opacity=".4"');for(const z of[.8,1.3,1.77])c+=sr(b[1],TZ+z,b[3],.03,'fill="var(--ink)" opacity=".4"');for(const d of dots(b))c+=`<circle cx="${X(d[1])}" cy="${Z(TZ+.5+(d[2]%2)*.12)}" r="${b[4]?13:16}" fill="${b[4]?(d[2]%3?'#d6336c':'#e0a100'):'#3f8f4a'}"/>`;c+=sr(b[1],TZ,b[3],.4,'fill="#6a6e75"')}
 c+=sr(2.75,TZ+.7,.9,.05,wa)+sr(3.17,TZ,.06,.7,wa)+sr(SH[1]+.02,TZ,.08,SH[4],wa)+sr(SH[1]+SH[3]-.1,TZ,.08,SH[5],wa)+`<path d="M${X(SH[1]-.05)} ${Z(TZ+SH[4])}L${X(SH[1]+SH[3]+.05)} ${Z(TZ+SH[5])}v-10L${X(SH[1]-.05)} ${Z(TZ+SH[4])-10}z" fill="#eef2f4" stroke="var(--ink)" stroke-width="2"/>`;
 c+=sr(8.1,TZ,.9,1.1,'fill="var(--blue)"')+tx(X(3.2),Z(9.75),'សួនផ្កា','font-weight="700"')+tx(X(10.85),Z(8.95),'សួនបន្លែ','font-weight="700"');
 c+=sr(0,0,.2,2.6,gl)+sr(13.3,.9,.2,1.5,gl)+sr(0,M,.2,2.7,gl)+sr(13.3,M+.9,.2,1.5,gl);
 c=`<path d="M${X(-BA)} ${Z(-.3)}V${Z(10.17)}h30L${X(1)} ${Z(9.4)}V${Z(6.8)}H${X(0)}V${Z(-.3)}z" fill="#c3c6cb"/>`+c;
-c+=sr(-BA,9.43,.22,.42,wa)+sr(-BA+.2,9.55,2,.14,wa)+sr(-BA+.2,9.48,2,.06,'fill="#a5673f"')+sr(1.05,9.5,.75,.05,'fill="#33373e"')+sr(-BA,6.38,.12,1.57,wa)+sr(-BA+.1,6.85,.5,.62,'fill="#a86b3c"');for(let i=0;i<4;i++)c+=`<circle cx="${X(-1+i*.13)}" cy="${Z(7.7+(i%2)*.2)}" r="17" fill="#3f8f4a"/>`;
+c+=sr(-BA,9.43,.22,.42,wa)+sr(-BA+.2,9.55,2,.14,wa)+sr(-BA+.2,9.48,2,.06,'fill="#6a6e75"')+sr(1.05,9.5,.75,.05,'fill="#33373e"')+sr(-BA,6.38,.12,1.57,wa)+sr(-BA+.1,6.85,.5,.62,'fill="#6a6e75"');for(let i=0;i<4;i++)c+=`<circle cx="${X(-1+i*.13)}" cy="${Z(7.7+(i%2)*.2)}" r="17" fill="#3f8f4a"/>`;
 c+=sr(-BA,M-.2,BA,.2,wa)+sr(-BA,3.05,.12,.5,wa)+sr(-BA,M,.03,1.08,'fill="#7fa8c4"')+sr(-BA,M+1.03,.08,.05,wa)+sr(Y0,-.3,.3,3.13,'fill="#4b5058"');
 c+=sr(-.3,-.3,.3,.15,wa)+sr(YE-.1,-.3,.1,2.1,wa);
 {const g=Z(-.3);c+=`<path d="M-485 ${g-22}v-42q4 -26 60 -32l62 -48q12 -8 30 -8h120q22 0 38 14l54 44q70 8 76 34v38z" fill="var(--blue)"/><path d="M-405 ${g-98}l48 -36h72v36zM-272 ${g-98}v-36h50q14 0 24 10l32 26z" fill="var(--bg)"/>`;for(const x of[-400,-130])c+=`<circle cx="${x}" cy="${g-30}" r="30" fill="var(--wall)"/><circle cx="${x}" cy="${g-30}" r="14" fill="var(--bg)"/>`}
@@ -225,15 +227,15 @@ $('w').innerHTML=W2.map(q=>{const w=q[1]*100,h=q[2]*100;return`<figure><svg view
 // Elevations; v is height above ground
 const HT=10.5,V=v=>(HT-v)*100,er=(x,v,w,h,a)=>`<rect x="${X(x)}" y="${V(v+h)}" width="${X(w)}" height="${h*100}" ${a}/>`,pe=(x,v,w,h,n,k)=>pane(x*100,V(v+h),w,h,n,k,100);
 const CO='fill="#b4b7bb"',CD='fill="#9a9ea4"',WH='fill="#f7f7f5" stroke="#c9ccd0" stroke-width="1.5"',DK='fill="#33373e"',LED='fill="#ffe39a"';
-const slat=(x,v,w,h)=>{let s=er(x,v,w,h,'fill="#7a4628"');for(let a=0;a<w-.03;a+=.08)s+=er(x+a,v,.055,h,'fill="#b4734a"');return s};
+const slat=(x,v,w,h)=>{let s=er(x,v,w,h,'fill="#4a4e55"');for(let a=0;a<w-.03;a+=.08)s+=er(x+a,v,.055,h,'fill="#747980"');return s};
 const leaf=(x,v,w,n)=>{let s='';for(let i=0;i<n;i++){const a=X(x+w*(i+.5)/n),l=30+((i*37)%50);s+=`<path d="M${a} ${V(v)}q${i%2?5:-5} ${l/2} 0 ${l}" stroke="#4f8a45" stroke-width="5" stroke-linecap="round" fill="none"/>`}for(let i=0;i<n;i++)s+=`<circle cx="${X(x+w*(i+.5)/n)}" cy="${V(v+.05+(i%3)*.05)}" r="9" fill="${i%3?'#3f8f4a':'#6aa85a'}"/>`;return s};
 const shell=m=>{const a=(x,w)=>m?5-x-w:x;let e=er(-.6,-.1,6.8,.1,'fill="var(--wall)"')+er(0,7,5,2.55,'fill="#dfe1e4" stroke="#c9ccd0" stroke-width="1.5"')+er(0,9.55,5,.15,DK)+pe(a(.9,1.5),8.05,1.5,1.2,2,'slide')+er(a(3.8,.8),7.15,.8,2.1,DK)+er(a(3.8,.8)+.1,8.3,.6,.8,'fill="#bfe0f5"');
  return e+ln(`M0 -14H500M0 -23v18M500 -23v18M540 ${m?80:3}V1050M531 ${m?80:3}h18M531 1050h18`)+tx(250,-20,'5.00','style="font-size:20px"')+tx(0,0,m?'9.70':'10.47','style="font-size:20px" transform="translate(568 525) rotate(-90)"')};
 // Front, after the owner's reference photo: grey frame, wooden ceilings, white parapet, glass balcony, tiled bay
-const GY='fill="#8f949b"',ST='fill="#4b5058"',RW='fill="#7d3527"',GL='fill="#bfe0f5" opacity=".6"';
+const GY='fill="#8f949b"',ST='fill="#4b5058"',RW='fill="#565a62"',GL='fill="#bfe0f5" opacity=".6"';
 const tuft=(x,v,w,h,n)=>{let s='';for(let i=0;i<n;i++){const a=X(x+w*(i+.5)/n),k=(i*37)%10/10-.45;s+=`<path d="M${a} ${V(v)}q${k*20} ${-h*70} ${k*90} ${-h*(80+(i*23)%30)}" stroke="${i%3?'#3f8f4a':'#6aa85a'}" stroke-width="6" stroke-linecap="round" fill="none"/>`}return s};
 const ball=(x,v,q)=>{let s='';for(let i=0;i<26;i++){const a=i*2.4,k=q*Math.sqrt(i/26);s+=`<circle cx="${X(x+k*Math.cos(a))}" cy="${V(v+k*Math.sin(a))}" r="11" fill="${i%3?'#3f8f4a':'#5b9d50'}"/>`}return s};
-const lampS=(x,v)=>`<path d="M${X(x)} ${V(v)}l-20 -36h40zM${X(x)} ${V(v)}l-20 36h40z" fill="#ffd98a" opacity=".75"/>`+er(x-.07,v-.04,.14,.08,DK),planks=(x,v,w,h)=>{const n=Math.round(w/.105);let s=er(x,v,w,h,'fill="#4f1f16"');for(let i=0;i<n;i++)s+=er(x+i*w/n+.006,v,w/n-.012,h,RW);return s};
+const lampS=(x,v)=>`<path d="M${X(x)} ${V(v)}l-20 -36h40zM${X(x)} ${V(v)}l-20 36h40z" fill="#ffd98a" opacity=".75"/>`+er(x-.07,v-.04,.14,.08,DK),planks=(x,v,w,h)=>{const n=Math.round(w/.105);let s=er(x,v,w,h,'fill="#33373e"');for(let i=0;i<n;i++)s+=er(x+i*w/n+.006,v,w/n-.012,h,RW);return s};
 let e=shell()+slat(.2,9.35,4.6,.4)+er(.2,9.33,4.6,.03,LED)+er(0,0,.2,10.47,GY)+er(4.8,0,.2,10.47,GY)+er(.2,9.73,4.6,.42,GY)+er(.2,0,4.6,8.2,'fill="#eceded"');
 e+=tuft(.3,8.2,.8,1.1,16)+tuft(1.2,8.2,1.9,.6,24)+tuft(3.3,8.1,1.3,1.1,22)+er(.2,7.15,3.13,1.1,WH)+er(3.33,6.9,1.47,1.27,WH)+er(.2,6.68,3.13,.45,WH)+er(.2,8.25,3.13,.03,DK)+er(3.33,8.17,1.47,.03,DK);for(const x of[.62,.74,2.78])e+=er(x,7.15,.02,1.1,DK);
 e+=lampS(1.75,7.7)+lampS(4.05,7.55)+er(3.57,3.35,1.23,3.5,'fill="#c5c9ce"');for(let i=1;i<6;i++)e+=er(3.57,3.8+i*.55,1.23,.012,GY);for(const x of[3.72,4.52])e+=er(x,3.8,.012,3.05,GY);
@@ -245,7 +247,7 @@ $('e').innerHTML=e;
 // Street view: dark stone wall, gate 3.20 in wood, mesh and black bars
 let g=e+er(0,0,5,3.13,ST);for(const x of[1,2,3,4])g+=er(x,2.75,.012,.38,DK);for(const v of[.72,1.44,2.16])g+=er(0,v,.42,.012,DK)+er(3.62,v,1.38,.012,DK);g+=er(4.31,0,.012,2.75,DK)+er(0,2.75,5,.012,DK);
 g+=er(-.02,3.09,5.04,.05,DK)+er(.42,.02,3.2,2.72,DK);
-{let x=.47;for(const[k,w]of[['w',.38],['m',.31],['w',.32],['s',.3],['b',.28],['s',.3],['w',.32],['m',.31],['w',.58]]){if(k=='w')g+=planks(x,.08,w,2.6);if(k=='m'){g+=er(x+.01,.08,w-.02,2.6,'fill="#e9dfc4"');for(let i=1;i<6;i++)g+=er(x+i*w/6,.08,.008,2.6,'fill="#8a6f33"');for(let i=1;i<43;i++)g+=er(x+.01,.08+i*.06,w-.02,.008,'fill="#8a6f33"')}if(k=='s'){g+=er(x+.01,.08,w-.02,2.6,'fill="#cfd4da"');for(let i=0;i<7;i++)g+=er(x+.02+i*.041,.08,.018,2.6,DK)}if(k=='b')g+=er(x+w/2-.004,.08,.008,2.6,'fill="#6b7078"');x+=w}}
+{let x=.47;for(const[k,w]of[['w',.38],['m',.31],['w',.32],['s',.3],['b',.28],['s',.3],['w',.32],['m',.31],['w',.58]]){if(k=='w')g+=planks(x,.08,w,2.6);if(k=='m'){g+=er(x+.01,.08,w-.02,2.6,'fill="#e9dfc4"');for(let i=1;i<6;i++)g+=er(x+i*w/6,.08,.008,2.6,'fill="#5a5e66"');for(let i=1;i<43;i++)g+=er(x+.01,.08+i*.06,w-.02,.008,'fill="#5a5e66"')}if(k=='s'){g+=er(x+.01,.08,w-.02,2.6,'fill="#cfd4da"');for(let i=0;i<7;i++)g+=er(x+.02+i*.041,.08,.018,2.6,DK)}if(k=='b')g+=er(x+w/2-.004,.08,.008,2.6,'fill="#6b7078"');x+=w}}
 for(const x of[.21,4.18])g+=`<path d="M${X(x)} ${V(2.3)}l-24 -40h48zM${X(x)} ${V(2.02)}l-24 44h48z" fill="#ffd98a" opacity=".7"/>`+er(x-.045,2.02,.09,.3,DK);
 g+=er(3.62,1.58,1,.34,WH)+er(3.95,1.62,.6,.26,DK)+ball(4.32,.62,.26)+tuft(3.9,.35,.85,.45,22)+er(3.85,0,.95,.36,'fill="#33373e"');
 $('e3').innerHTML=g;
@@ -253,12 +255,12 @@ $('e3').innerHTML=g;
 const mx=(a,w)=>5-a-w;let b=shell(1)+er(0,0,5,8.25,'fill="#f1f1ef" stroke="#c9ccd0" stroke-width="1.5"')+er(0,0,.2,8.25,CO)+er(4.8,0,.2,8.25,CO)+er(0,0,5,.3,CD)+er(0,8.13,5,.12,CD);
 b+=pe(mx(.8,1.8),4.7,1.8,1.5,2,'slide')+er(mx(.8,1.8)-.12,6.3,2.04,.1,DK);
 b+=slat(.2,3.6,4.6,.2)+pe(mx(.8,1.8),1.2,1.8,1.5,2,'slide')+er(mx(.8,1.8)-.12,2.8,2.04,.1,DK)+er(mx(3.15,.8)-.1,2.6,1,.1,DK);
-b+=er(mx(3.15,.8),.3,.8,2.1,DK)+er(mx(3.15,.8)+.12,1.3,.56,.95,'fill="#bfe0f5"')+er(mx(3.15,.8)+.12,.42,.56,.75,'fill="#7a4628"')+er(mx(3.15,.8)-.1,.15,1,.15,'fill="#dde1e8"')+er(mx(3.15,.8)-.1,0,1,.15,'fill="#c9ced8"');
+b+=er(mx(3.15,.8),.3,.8,2.1,DK)+er(mx(3.15,.8)+.12,1.3,.56,.95,'fill="#bfe0f5"')+er(mx(3.15,.8)+.12,.42,.56,.75,'fill="#4a4e55"')+er(mx(3.15,.8)-.1,.15,1,.15,'fill="#dde1e8"')+er(mx(3.15,.8)-.1,0,1,.15,'fill="#c9ced8"');
 $('e2').innerHTML=b;
 
 // Under-stair storage: plan (left) and long section through the shelves (right). 120 units = 1 m
-{const u=120,P=(x,y)=>[(x-.2)*u,(7.9-y)*u],bx=(x,y,w,d,a)=>`<rect x="${(x-.2)*u}" y="${(7.9-y-d)*u}" width="${w*u}" height="${d*u}" ${a}/>`,ST='stroke="var(--ink)" stroke-width="2"',WD='fill="#c99563" stroke="var(--ink)" stroke-width="2"',t=(x,y,s,a='')=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="17" fill="var(--ink)" ${a}>${s}</text>`,no=(x,y,n)=>`<circle cx="${x}" cy="${y}" r="14" fill="var(--red)"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">${n}</text>`,dh=(a,b,y,s)=>`<path d="M${a} ${y}H${b}M${a} ${y-6}v12M${b} ${y-6}v12" fill="none" ${ST}/>`+t((a+b)/2,y+22,s),dv=(x,a,b,s)=>`<path d="M${x} ${a}V${b}M${x-6} ${a}h12M${x-6} ${b}h12" fill="none" ${ST}/>`+t(0,0,s,`transform="translate(${x-9} ${(a+b)/2}) rotate(-90)"`);
-let q='<g transform="translate(20 120)">'+bx(.2,6,3.38,1.9,'fill="var(--bg)"')+bx(.2,7,3.3,.9,'fill="var(--bath)"')+bx(.2,6.9,3.38,.1,'fill="var(--wall)"')+t((1.85-.2)*u,(7.9-7.4)*u,'បន្ទប់ទឹក 1','font-weight="700"')+bx(.1,5.9,.1,2.1,'fill="var(--wall)"')+bx(3.5,6.9,.08,1.1,'fill="var(--wall)"');
+{const u=120,P=(x,y)=>[(x-.2)*u,(7.9-y)*u],bx=(x,y,w,d,a)=>`<rect x="${(x-.2)*u}" y="${(7.9-y-d)*u}" width="${w*u}" height="${d*u}" ${a}/>`,ST='stroke="var(--ink)" stroke-width="2"',WD='fill="#a3a7ad" stroke="var(--ink)" stroke-width="2"',t=(x,y,s,a='')=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="17" fill="var(--ink)" ${a}>${s}</text>`,no=(x,y,n)=>`<circle cx="${x}" cy="${y}" r="14" fill="var(--red)"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">${n}</text>`,dh=(a,b,y,s)=>`<path d="M${a} ${y}H${b}M${a} ${y-6}v12M${b} ${y-6}v12" fill="none" ${ST}/>`+t((a+b)/2,y+22,s),dv=(x,a,b,s)=>`<path d="M${x} ${a}V${b}M${x-6} ${a}h12M${x-6} ${b}h12" fill="none" ${ST}/>`+t(0,0,s,`transform="translate(${x-9} ${(a+b)/2}) rotate(-90)"`);
+let q='<g transform="translate(20 120)">'+bx(.2,6,3.38,1.9,'fill="var(--bg)"')+bx(.9,7,2.6,.9,'fill="var(--bath)"')+bx(.8,6.9,2.78,.1,'fill="var(--wall)"')+bx(.8,7,.1,.9,'fill="var(--wall)"')+t((2.2-.2)*u,(7.9-7.4)*u,'បន្ទប់ទឹក 1','font-weight="700"')+bx(.1,5.9,.1,2.1,'fill="var(--wall)"')+bx(3.5,6.9,.08,1.1,'fill="var(--wall)"');
 q+=bx(.215,6.01,2.645,.84,WD)+bx(2.86,6.01,.28,.84,'fill="var(--hall)" '+ST);for(const x of[.68,1.15,1.72,2.29])q+=bx(x,6.01,.02,.84,'fill="var(--ink)"');
 for(const[x,w]of[[.23,.44],[.69,.45],[1.17,.54],[1.74,.54],[2.31,.54]])q+=bx(x,5.93,w,.05,'fill="var(--red)"');
 q+=no(...P(1.5,6.45),1)+no(P(3.95,6.9)[0],P(3.95,6.9)[1],2)+t(203,-42,'មើលពីលើ','font-weight="700"')+dh(0,3.38*u,1.9*u+36,'3.38')+dv(-26,0,1.9*u,'1.90')+dh(P(3.58,0)[0],P(3.58,0)[0]+1.0*u,30,'1.22')+'</g>';

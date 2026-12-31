@@ -3,7 +3,7 @@
 import os,sys
 from PIL import Image,ImageEnhance,ImageFilter
 S=os.path.dirname(os.path.abspath(__file__));O=S+'/out/';D=S+'/../row-house/img/';os.makedirs(D+'hd',exist_ok=True)
-NAME={'jas':'jasmine','hyd':'hydro','rveg':'roofveg','liv':'living','kit':'kitchen','bd1':'bed1','bd2':'bed2','bth':'bath','cut':'storecut','sto':'store'}
+NAME={'jas':'jasmine','hyd':'hydro','rveg':'roofveg','liv':'living','kit':'kitchen','bd1':'bed1','bd2':'bed2','bth':'bath','cut':'storecut','sto':'store','hid':'hidden','wc':'bath1'}
 def clean(n,a):
     # One small blemish at 2560x1920: a leaf poking through the kerb
     if n=='jas' and a.width==2560:
