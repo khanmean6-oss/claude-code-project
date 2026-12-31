@@ -79,6 +79,9 @@ for k in range(5):
                 for q in(0,1):basket(x0+.022+q*(w+.012),6.07,z,w,.5,lim if j%2==0 else lim*.8,BAS if (j)%2==0 else LINN)
         box(x0+.03,6.035,x1-x0-.06,.008,(top(x1) if k>1 else 1.4)-.03,.008,LAMP,0)
 slab([(2.863,.09),(3.14,.09),(2.863,top(2.863))],5.985,CAB,.02)
-slab([(1.2,.012),(3.5,.012),(3.5,3.08),(1.2,1.6)],7.405,WPN,.015)                    # clean back panel behind the first flight
-# closed end wall towards the passage; the wall behind the stair stays plain
-box(3.5,6.9,.08,1.0,0,1.6+(3.5-1.15)*r_/g_-.1,IW,0)
+# bathroom 1 stands right behind the first flight and runs under the second one
+slab([(.2,.012),(3.5,.012),(3.5,3.08),(1.2,1.59),(.2,1.58)],6.93,WPN,.05)
+slab([(.2,1.6),(1.2,1.6),(3.5,3.09),(3.5,3.35),(.2,3.35)],7.9,IW,.1)
+box(3.5,6.93,.08,.98,0,1.6+(3.5-1.15)*r_/g_-.1,IW,0);box(3.5,7.9,.08,.8,0,3.35,IW,0);box(.2,8.7,3.38,.1,0,3.35,IW,0)
+box(3.572,7.95,.022,.7,.02,2.08,OAKZ,.003);box(3.575,7.9,.03,.8,2.1,.05,DK,.003);cyl(3.615,8.57,1.0,.012,.12,CHR,'y')
+for y in(7.9,8.65):box(3.575,y,.03,.05,.02,2.13,DK,.003)
